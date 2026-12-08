@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2e7d32">
+<title>دفتر العطارة</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+<style>
+:root { --bg-body:#f4f6f8;--text-main:#222;--text-muted:#666;--card-bg:#fff;--input-bg:#fff;--input-border:#ccc;--header-bg:linear-gradient(135deg,#2e7d32,#66bb6a);--tab-bg:#fff;--tab-border:#e0e0e0;--btn-sec-bg:#fff;--btn-sec-text:#2e7d32;--modal-bg:#fff;--shadow:0 1px 4px rgba(0,0,0,.08);}
+body.dark-mode { --bg-body:#121212;--text-main:#e0e0e0;--text-muted:#aaa;--card-bg:#1e1e1e;--input-bg:#2c2c2c;--input-border:#444;--header-bg:linear-gradient(135deg,#1b5e20,#2e7d32);--tab-bg:#1e1e1e;--tab-border:#333;--btn-sec-bg:#2c2c2c;--btn-sec-text:#66bb6a;--modal-bg:#1e1e1e;--shadow:0 1px 4px rgba(0,0,0,.4);}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg-body);color:var(--text-main);padding-bottom:90px;transition:background .3s,color .3s}
+header{background:var(--header-bg);color:#fff;padding:10px 14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.15);display:flex;justify-content:space-between;align-items:center}
+header .brand{font-size:17px;font-weight:bold;display:flex;align-items:center;gap:8px}
+header .header-right{display:flex;align-items:center;gap:8px}
+header .userbox{font-size:11px;background:rgba(255,255,255,.2);padding:5px 8px;border-radius:20px;display:flex;align-items:center;gap:4px;color:#fff}
+.icon-header-btn{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:16px;padding:6px 8px;border-radius:50%;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center}
+.badge-notify{position:absolute;top:-2px;right:-2px;background:#ff5252;color:#fff;font-size:10px;font-weight:bold;border-radius:50%;padding:2px 5px;border:1px solid #fff}
+.container{padding:12px;max-width:600px;margin:auto}
+input,textarea,button,select{font-family:inherit;font-size:15px}
+.field{margin-bottom:10px}
+.field label{display:block;margin-bottom:4px;font-size:13px;color:var(--text-muted);font-weight:600}
+.field input,.field textarea,.field select{width:100%;padding:10px;border:1px solid var(--input-border);border-radius:10px;background:var(--input-bg);color:var(--text-main)}
+.btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:6px;transition:opacity .2s;display:flex;justify-content:center;align-items:center;gap:6px}
+.btn:active{opacity:.8}
+.btn-primary{background:#2e7d32;color:#fff}
+.btn-secondary{background:var(--btn-sec-bg);color:var(--btn-sec-text);border:1.5px solid var(--btn-sec-text)}
+.btn-excel{background:#1d6f42;color:#fff}
+.btn-csv{background:#0288d1;color:#fff}
+.btn-danger{background:#c62828;color:#fff}
+.btn-warn{background:#f57c00;color:#fff}
+.btn-pdf{background:#c62828;color:#fff}
+.btn-small{padding:8px;font-size:13px;width:auto;border-radius:8px}
+.search{width:100%;padding:10px;border-radius:10px;border:1px solid var(--input-border);margin-bottom:12px;background:var(--input-bg);color:var(--text-main)}
+.card{background:var(--card-bg);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;transition:transform .1s}
+.card:active{transform:scale(.98)}
+.card .thumb{width:50px;height:50px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#eee;border:1px solid var(--tab-border)}
+.card .info{flex:1;min-width:0}
+.card .name{font-weight:bold;font-size:15px;margin-bottom:2px;color:var(--text-main)}
+.card .bc{font-family:monospace;color:#2e7d32;font-size:13px;direction:ltr;text-align:right}
+.card .note{font-size:11px;color:var(--text-muted);margin-top:2px}
+.card .actions{display:flex;flex-direction:column;gap:4px}
+.icon-btn{background:var(--tab-border);color:var(--text-main);border:none;border-radius:8px;padding:6px 8px;font-size:14px;cursor:pointer}
+.icon-btn.del{background:#ffebee;color:#c62828}
+.empty{text-align:center;color:var(--text-muted);padding:30px 20px;font-size:14px}
+.tab-bar{position:fixed;bottom:0;left:0;right:0;background:var(--tab-bg);display:flex;border-top:1px solid var(--tab-border);z-index:20;box-shadow:0 -2px 8px rgba(0,0,0,.06);transition:background .3s}
+.tab{flex:1;padding:8px 2px;text-align:center;border:none;background:none;font-size:10px;color:#888;cursor:pointer;font-weight:600}
+.tab.active{color:var(--btn-sec-text)}
+.tab .ic{display:block;font-size:18px;margin-bottom:2px}
+.hidden{display:none!important}
+.toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:100;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90%;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.toast.show{opacity:1}
+.count{font-size:12px;color:var(--text-muted);margin-bottom:8px;text-align:center}
+.badge{display:inline-block;padding:2px 6px;border-radius:10px;font-size:10px;font-weight:bold}
+.badge.main_dev{background:#f3e5f5;color:#7b1fa2}
+.badge.dev{background:#e3f2fd;color:#1565c0}
+.badge.m_standat{background:#fff3e0;color:#e65100}
+.badge.m_attara{background:#efebe9;color:#4e342e}
+.badge.m_tahina{background:#e0f2f1;color:#004d40}
+.badge.worker{background:#e8f5e9;color:#2e7d32}
+.warn-box{background:#fff8e1;border-right:4px solid #ffa000;padding:10px 12px;border-radius:8px;font-size:12px;margin-bottom:12px;color:#6d4c00;line-height:1.6}
+.info-box{background:#e8f5e9;border-right:4px solid #2e7d32;padding:10px 12px;border-radius:8px;font-size:12px;margin-bottom:12px;color:#1b5e20;line-height:1.7}
+.alert-box{background:#ffebee;border-right:4px solid #c62828;padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:12px;color:#b71c1c;line-height:1.6}
+.cat-buttons{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.cat-btn{border-radius:18px;border:2px solid var(--input-border);background:var(--card-bg);font-family:inherit;cursor:pointer;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;color:var(--text-main);transition:all .25s ease;padding:16px 18px;box-shadow:var(--shadow);text-align:right}
+.cat-btn .ic{font-size:42px;line-height:1;flex-shrink:0;order:1}
+.cat-btn .lbl{font-size:19px;font-weight:bold;flex:1;order:2;text-align:right;padding-right:10px}
+.cat-btn .num{font-size:14px;background:var(--tab-border);color:var(--text-main);padding:4px 14px;border-radius:12px;font-weight:700;order:3;flex-shrink:0}
+.cat-btn:active{transform:scale(.98)}
+.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back-btn{background:var(--card-bg);border:1.5px solid var(--input-border);border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer;color:var(--text-main);flex-shrink:0}
+.cat-header h2{margin:0;font-size:18px;color:var(--btn-sec-text)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:var(--modal-bg);border-radius:16px;padding:18px;max-width:400px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25);color:var(--text-main);max-height:90vh;overflow-y:auto}
+.modal-box h3{margin:0 0 10px;font-size:17px;color:var(--text-main)}
+.modal-box p{margin:0;color:var(--text-muted);font-size:14px;line-height:1.6}
+.modal-actions{display:flex;gap:10px;margin-top:16px}
+.modal-actions .btn{margin-top:0;padding:10px}
+.details-img{width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-bottom:12px;background:var(--tab-border);display:block}
+.details-name{font-size:20px;font-weight:bold;margin-bottom:6px;color:var(--text-main)}
+.details-bc{font-family:monospace;font-size:16px;color:#2e7d32;margin-bottom:8px;direction:ltr;text-align:right}
+.details-note,.details-desc{font-size:14px;color:var(--text-muted);margin-bottom:8px;background:var(--input-bg);padding:10px;border-radius:8px;line-height:1.5}
+.exp-tabs{display:flex;gap:6px;margin-bottom:14px}
+.exp-tab{flex:1;padding:8px 4px;text-align:center;border-radius:8px;background:var(--input-bg);border:1px solid var(--input-border);cursor:pointer;font-weight:bold;color:var(--text-muted);font-size:11px}
+.exp-tab.active{background:var(--btn-sec-text);color:#fff;border-color:var(--btn-sec-text)}
+.exp-form-box{background:var(--input-bg);padding:12px;border-radius:12px;margin-bottom:14px;border:1px solid var(--input-border)}
+.batch-item{display:flex;justify-content:space-between;align-items:center;background:var(--input-bg);padding:10px;border-radius:8px;margin-bottom:8px;border:1px solid var(--input-border);border-right:4px solid #2e7d32}
+.batch-item.warn{border-right-color:#c62828}
+.batch-item .batch-info{font-size:14px;flex:1}
+.batch-item .batch-info strong{color:var(--text-main)}
+.batch-item .batch-info span{color:var(--text-muted);display:block;font-size:12px;margin-top:2px}
+.batch-code{font-family:monospace;direction:ltr;display:inline-block;background:var(--card-bg);border:1px solid var(--input-border);padding:2px 8px;border-radius:6px;font-size:11px;margin:2px 0;color:#2e7d32;font-weight:bold}
+.main-dev-section{border:2px solid #c62828;border-radius:12px;padding:12px;margin-top:14px;background:rgba(198,40,40,0.05)}
+.main-dev-section h4{margin:0 0 10px;font-size:14px;color:#c62828}
+.pass-text{font-family:monospace;direction:ltr;display:inline-block;background:#fff3e0;color:#e65100;padding:1px 6px;border-radius:6px;font-size:12px;font-weight:bold}
+.company-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.company-bar h3{margin:0;font-size:16px;color:var(--btn-sec-text);flex:1;text-align:center}
+.io-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.io-row .btn{margin-top:0;padding:10px 6px;font-size:12px}
+.io-row label.btn{display:flex;justify-content:center;align-items:center;gap:4px;cursor:pointer}
+.company-item{display:flex;justify-content:space-between;align-items:center;background:var(--card-bg);padding:14px;border-radius:12px;margin-bottom:10px;box-shadow:var(--shadow);cursor:pointer;border:1px solid var(--tab-border)}
+.company-item:hover{border-color:var(--btn-sec-text)}
+.company-item .cname{font-weight:bold;font-size:16px;flex:1}
+.company-item .ccount{background:var(--tab-border);color:var(--text-main);padding:3px 10px;border-radius:12px;font-size:12px;font-weight:bold;margin-left:8px}
+#barcode-reader{width:100%;border-radius:12px;overflow:hidden;margin:8px 0;}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>🌿 دفتر العطارة</span></div>
+  <div class="header-right">
+    <button id="btn-notifications" class="icon-header-btn hidden" onclick="openNotifications()" title="التنبيهات">🔔<span id="notify-badge" class="badge-notify hidden">0</span></button>
+    <button id="btn-requests" class="icon-header-btn hidden" onclick="openRequests()" title="طلبات العمال">📩<span id="req-badge" class="badge-notify hidden">0</span></button>
+    <button id="theme-toggle" class="icon-header-btn" onclick="toggleTheme()" title="تغيير المظهر">🌙</button>
+    <div class="userbox" id="userbox"><span>زائر</span></div>
+  </div>
+</header>
+<div class="container">
+<div id="alerts-board" class="hidden"></div>
+
+<section id="view-categories">
+  <h2 style="text-align:center;color:var(--text-muted);margin:10px 0 6px;font-size:18px">اختر القسم</h2>
+  <div class="cat-buttons">
+    <button class="cat-btn" onclick="openCategory('ياميش')"><span class="ic">🌰</span><span class="lbl">الياميش</span><span class="num" id="cnt-yamesh">0</span></button>
+    <button class="cat-btn" onclick="openCategory('عطارة')"><span class="ic">🌿</span><span class="lbl">العطارة</span><span class="num" id="cnt-attara">0</span></button>
+    <button class="cat-btn" onclick="openCategory('الطحينة والبن')"><span class="ic">☕</span><span class="lbl">الطحينة والبن</span><span class="num" id="cnt-tahina">0</span></button>
+  </div>
+</section>
+
+<section id="view-category" class="hidden">
+  <div class="cat-header"><button class="back-btn" onclick="goBackTo('categories')">←</button><h2 id="category-title"></h2></div>
+  <input type="text" class="search" id="cat-search" placeholder="🔍 ابحث في القسم بالاسم أو الباركود">
+  <div class="count" id="cat-count"></div>
+  <div id="cat-list"></div>
+</section>
+
+<section id="view-formulas" class="hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <h2 style="margin:0;font-size:20px;color:var(--btn-sec-text)">💊 التوليفات</h2>
+    <button class="btn btn-primary btn-small" onclick="editFormula(null)">➕ إضافة توليفة</button>
+  </div>
+  <div id="formulas-list"></div>
+</section>
+
+<section id="view-formula-edit" class="hidden">
+  <div class="cat-header"><button class="back-btn" onclick="goBackTo('formulas')">←</button><h2 id="formula-edit-title">إضافة توليفة</h2></div>
+  <div class="field"><label>اسم التوليفة *</label><input type="text" id="fr-name" placeholder="مثال: علاج البرد"></div>
+  <div class="field"><label>المكونات / الشرح *</label><textarea id="fr-desc" rows="5" placeholder="مثال: زنجبيل + عسل + ليمون..."></textarea></div>
+  <button class="btn btn-primary" onclick="saveFormula()">💾 حفظ التوليفة</button>
+</section>
+
+<section id="view-formula-details" class="hidden">
+  <div class="cat-header"><button class="back-btn" onclick="goBackTo('formulas')">←</button><h2 id="formula-detail-title">تفاصيل التوليفة</h2></div>
+  <div class="details-desc" id="formula-detail-desc" style="font-size:16px;white-space:pre-wrap"></div>
+  <button class="btn btn-secondary" onclick="editFormula(currentFormulaId)" style="margin-top:12px">✏️ تعديل</button>
+  <button class="btn btn-danger" onclick="deleteFormula(currentFormulaId)" style="margin-top:6px">🗑️ حذف</button>
+</section>
+
+<section id="view-expiries" class="hidden">
+  <h2 style="margin:0 0 14px;font-size:20px;color:var(--btn-sec-text)">📅 الصلاحيات</h2>
+  <div class="exp-tabs">
+    <div class="exp-tab" id="tab-exp-inv" onclick="switchExpiryType('inv')">صلاحيات الاستاندات</div>
+    <div class="exp-tab" id="tab-exp-farsh" onclick="switchExpiryType('farsh')">صلاحيات فرش</div>
+    <div class="exp-tab" id="tab-exp-tahina" onclick="switchExpiryType('tahina')">الطحينة والبن</div>
+  </div>
+
+  <!-- Level 1: الشركات -->
+  <div id="expiries-companies-view">
+    <div class="exp-form-box">
+      <h4 style="margin:0 0 8px;font-size:14px">🏢 إضافة شركة جديدة</h4>
+      <div class="field"><input type="text" id="new-company-name" placeholder="اسم الشركة / المورد"></div>
+      <button class="btn btn-primary btn-small" onclick="addCompany()">➕ إضافة شركة</button>
+    </div>
+
+    <div class="io-row">
+      <button class="btn btn-pdf" onclick="exportAllCompaniesPDF()">📄 PDF</button>
+      <button class="btn btn-excel" onclick="exportAllCompaniesExcel()">📊 Excel</button>
+      <label class="btn btn-csv">📥 استيراد<input type="file" accept=".xlsx,.xls" id="import-all-companies-file" style="display:none" onchange="importAllCompaniesExcel(event)"></label>
+    </div>
+
+    <div id="companies-list" style="margin-top:14px"></div>
+  </div>
+
+  <!-- Level 2: أصناف الشركة -->
+  <div id="expiries-items-view" class="hidden">
+    <div class="company-bar">
+      <button class="back-btn" onclick="backToCompanies()">←</button>
+      <h3 id="current-company-title"></h3>
+    </div>
+
+    <div class="exp-form-box">
+      <h4 style="margin:0 0 8px;font-size:14px">➕ إضافة صلاحية</h4>
+
+      <div class="field" id="exp-select-item-wrap"><select id="exp-item-select"></select></div>
+      <div class="field hidden" id="exp-input-item-wrap">
+        <label>اسم الصنف</label>
+        <input type="text" id="exp-item-input" placeholder="اسم الصنف / الحاجة">
+      </div>
+
+      <div class="field">
+        <label>اسم الشركة (اختياري)</label>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="exp-company-input" placeholder="سيبه فاضي لو بدون شركة" style="flex:1;">
+          <button type="button" class="btn btn-secondary" style="width:auto; padding:0 12px; margin-top:0;" title="مسح" onclick="document.getElementById('exp-company-input').value=''">✖</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>الباركود (اختياري)</label>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="exp-barcode-input" dir="ltr" placeholder="الباركود" style="flex:1;">
+          <button type="button" class="btn btn-secondary" style="width:auto; padding:0 12px; margin-top:0;" onclick="openBarcodeScanner()">📷</button>
+        </div>
+      </div>
+
+      <div class="exp-tabs" style="margin-bottom:10px; gap:6px;">
+        <div class="exp-tab active" id="tab-date-end" onclick="switchDateMode('end')" style="font-size:12px; padding:6px;">تاريخ انتهاء مباشر</div>
+        <div class="exp-tab" id="tab-date-calc" onclick="switchDateMode('calc')" style="font-size:12px; padding:6px;">حساب من البداية</div>
+      </div>
+
+      <div class="field" id="exp-end-date-wrap">
+        <label>تاريخ الانتهاء</label>
+        <input type="date" id="exp-date-input">
+      </div>
+
+      <div class="hidden" id="exp-calc-wrap">
+        <div class="field">
+          <label>تاريخ البداية</label>
+          <input type="date" id="exp-start-date-input">
+        </div>
+        <div class="field">
+          <label>المدة</label>
+          <div style="display:flex; gap:6px;">
+            <select id="exp-duration-value" style="flex:1; padding:8px;">
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+              <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+              <option value="9">9</option><option value="12">12</option><option value="24">24</option><option value="36">36</option>
+            </select>
+            <select id="exp-duration-unit" style="flex:1; padding:8px;">
+              <option value="months">شهر</option>
+              <option value="years">سنة</option>
+              <option value="days">يوم</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-small" onclick="addNewExpiry()">حفظ الصلاحية</button>
+    </div>
+
+    <div class="io-row">
+      <button class="btn btn-pdf" onclick="exportCompanyPDF()">📄 PDF</button>
+      <button class="btn btn-excel" onclick="exportCompanyExcel()">📊 Excel</button>
+      <label class="btn btn-csv">📥 استيراد<input type="file" accept=".xlsx,.xls" id="import-company-file" style="display:none" onchange="importCompanyExcel(event)"></label>
+    </div>
+
+    <div id="company-items-list" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section id="view-add" class="hidden">
+  <h3 id="form-title" style="margin-top:0">➕ إضافة صنف جديد</h3>
+  <div class="field"><label>القسم *</label>
+    <select id="f-category">
+      <option value="عطارة">🌿 العطارة</option>
+      <option value="ياميش">🌰 الياميش</option>
+      <option value="الطحينة والبن">☕ الطحينة والبن</option>
+    </select>
+  </div>
+  <div class="field"><label>اسم الصنف *</label><input type="text" id="f-name" placeholder="مثال: كراوية"></div>
+  <div class="field"><label>الباركود</label><input type="text" id="f-barcode" inputmode="numeric" placeholder="الباركود" dir="ltr"></div>
+  <div class="field"><label>ملاحظات / سعر (اختياري)</label><input type="text" id="f-note" placeholder="مثال: 15ج"></div>
+  <div class="field"><label>شرح / وصف المنتج (اختياري)</label><textarea id="f-desc" rows="2"></textarea></div>
+  <div class="field">
+    <label>صورة المنتج (اختياري)</label>
+    <div id="image-preview-wrap" class="img-preview-wrap hidden" style="margin-bottom:10px;padding:8px;text-align:center;border:1.5px dashed var(--input-border);border-radius:10px">
+      <img id="image-preview" src="" style="max-width:120px;border-radius:8px;display:block;margin:0 auto 6px">
+      <button type="button" class="btn btn-danger btn-small" onclick="removeImage()">إزالة الصورة</button>
+    </div>
+    <label class="btn btn-secondary" style="display:block;text-align:center;margin-top:6px">📷 اختيار صورة<input type="file" accept="image/*" id="f-image" style="display:none" onchange="handleImageSelect(event)"></label>
+  </div>
+  <button class="btn btn-primary" onclick="requestSaveItem()">💾 حفظ الصنف</button>
+  <button class="btn btn-secondary hidden" id="btn-cancel" onclick="cancelEdit()">إلغاء التعديل</button>
+  <hr style="margin:16px 0;border:none;border-top:1px solid var(--tab-border)">
+  <h4 style="margin:8px 0 6px;color:#1d6f42">📊 Excel</h4>
+  <button class="btn btn-excel" onclick="exportExcel()">📤 تصدير Excel</button>
+  <label class="btn btn-excel" style="display:block;text-align:center;margin-top:6px">📥 استيراد Excel / CSV<input type="file" accept=".xlsx,.xls,.csv,text/csv" id="import-excel" style="display:none" onchange="importFile(event)"></label>
+</section>
+
+<section id="view-users" class="hidden">
+  <h3 style="margin-top:0">👥 إدارة المستخدمين</h3>
+  <div class="warn-box">⚠️ كلمات السر محفوظة على المتصفح.</div>
+  <div id="users-list"></div>
+  <hr style="margin:14px 0;border:none;border-top:1px solid var(--tab-border)">
+  <h4>➕ إضافة مستخدم جديد</h4>
+  <div class="field"><label>اسم الدخول (إنجليزي)</label><input id="nu-username" dir="ltr"></div>
+  <div class="field"><label>الاسم المعروض</label><input id="nu-name"></div>
+  <div class="field"><label>كلمة السر</label><input id="nu-pass" type="text" dir="ltr"></div>
+  <div class="field"><label>الدور</label><select id="nu-role"></select></div>
+  <button class="btn btn-primary" onclick="addUser()">حفظ المستخدم</button>
+  <div id="main-dev-section" class="main-dev-section hidden">
+    <h4>🛡️ إدارة البيانات (للمطور الرئيسي فقط)</h4>
+    <button class="btn btn-excel" onclick="exportAllData()">📤 تصدير كل البيانات (Excel)</button>
+    <label class="btn btn-excel" style="display:block;text-align:center;margin-top:6px">
+      📥 استيراد بيانات الموقع (Excel / JSON)
+      <input type="file" accept=".xlsx,.xls,.json" id="import-all-file" style="display:none" onchange="importAllData(event)">
+    </label>
+    <button class="btn btn-danger" onclick="resetAllData()" style="margin-top:6px">🗑️ مسح كل بيانات الموقع</button>
+  </div>
+</section>
+
+<section id="view-login" class="hidden">
+  <h3 style="margin-top:0">🔑 تسجيل الدخول</h3>
+  <div class="field"><label>اسم المستخدم</label><input id="login-user" type="text" dir="ltr"></div>
+  <div class="field"><label>كلمة السر</label><input id="login-pass" type="password" dir="ltr" onkeydown="if(event.key==='Enter')doLogin()"></div>
+  <button class="btn btn-primary" onclick="doLogin()">دخول</button>
+  <button class="btn btn-secondary" onclick="goBackTo('categories')">رجوع للتصفح كزائر</button>
+</section>
+</div>
+
+<div class="tab-bar" id="tab-bar"></div>
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay hidden" id="confirm-modal">
+  <div class="modal-box">
+    <h3 id="confirm-title">تأكيد</h3>
+    <p id="confirm-msg"></p>
+    <div id="confirm-input-wrap" class="hidden"><input type="password" id="confirm-input" placeholder="كلمة السر" dir="ltr" style="width:100%;padding:10px;border:1px solid var(--input-border);border-radius:8px;margin-top:12px;font-size:14px;background:var(--input-bg);color:var(--text-main)" onkeydown="if(event.key==='Enter')doConfirm()"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" onclick="closeConfirm()">إلغاء</button>
+      <button type="button" class="btn btn-primary" onclick="doConfirm()">حسناً</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="details-modal">
+  <div class="modal-box" style="max-width:450px">
+    <img id="detail-img" class="details-img hidden" src="" alt="">
+    <div class="details-name" id="detail-name"></div>
+    <div class="details-bc" id="detail-barcode"></div>
+    <div class="details-note hidden" id="detail-note"></div>
+    <div class="details-desc hidden" id="detail-desc"></div>
+    <div class="modal-actions" style="margin-top:16px">
+      <button type="button" class="btn btn-secondary" onclick="closeDetailsModal()">إغلاق</button>
+      <button type="button" class="btn btn-primary" id="btn-detail-edit" onclick="editFromDetails()">✏️ تعديل الصنف</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="requests-modal">
+  <div class="modal-box" style="max-width:450px">
+    <h3 style="margin-top:0">📩 الطلبات المعلقة</h3>
+    <div id="requests-list"></div>
+    <div class="modal-actions"><button type="button" class="btn btn-secondary" onclick="closeRequests()">إغلاق</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="notifications-modal">
+  <div class="modal-box" style="max-width:450px">
+    <h3 style="margin-top:0">🔔 التنبيهات</h3>
+    <div id="notifications-list"></div>
+    <div class="modal-actions"><button type="button" class="btn btn-secondary" onclick="closeNotifications()">إغلاق</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="role-modal">
+  <div class="modal-box">
+    <h3>تغيير الصلاحية</h3>
+    <p id="role-target-name" style="margin-bottom:12px;"></p>
+    <div class="field">
+      <select id="role-select-input" style="width:100%; padding:10px; border:1px solid var(--input-border); border-radius:8px; background:var(--input-bg); color:var(--text-main);"></select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeRoleModal()">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveRoleChange()">حفظ التغيير</button>
+    </div>
+  </div>
+</div>
+
+<!-- Barcode Scanner Modal -->
+<div class="modal-overlay hidden" id="barcode-modal">
+  <div class="modal-box">
+    <h3>📷 مسح الباركود (1D)</h3>
+    <div id="barcode-reader"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" onclick="closeBarcodeModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const K_ITEMS='attara_items_v12';
+const K_USERS='attara_users_v12';
+const K_SESSION='attara_session_v12';
+const K_THEME='attara_theme_v12';
+const K_FORMULAS='attara_formulas_v12';
+const K_REQUESTS='attara_requests_v12';
+const K_EXPIRIES='attara_expiries_v12';
+const K_FARSH='attara_farsh_v12';
+const K_TAHINA='attara_tahina_v12';
+const K_COMPANIES='attara_companies_v12';
+const EXPIRY_CATEGORIES = ['رز', 'بخور', 'زيوت', 'حنه', 'سكر', 'سكر بودرة', 'دقيق', 'بقوليات'];
+
+let items=JSON.parse(localStorage.getItem(K_ITEMS)||'[]');
+let users=loadUsers();
+let currentUser=getSession();
+let formulas=JSON.parse(localStorage.getItem(K_FORMULAS)||'[]');
+let requests=JSON.parse(localStorage.getItem(K_REQUESTS)||'[]');
+let expiries=JSON.parse(localStorage.getItem(K_EXPIRIES)||'[]');
+let farshExpiries=JSON.parse(localStorage.getItem(K_FARSH)||'[]');
+let tahinaExpiries=JSON.parse(localStorage.getItem(K_TAHINA)||'[]');
+let companies=(()=>{try{return JSON.parse(localStorage.getItem(K_COMPANIES)||'null')||{inv:[],farsh:[],tahina:[]};}catch(e){return {inv:[],farsh:[],tahina:[]};}})();
+
+let editId=null,currentCategory=null,currentView='categories',currentImageData=null,detailsItemId=null,currentFormulaId=null,currentExpiryType='inv';
+let dateMode = 'end';
+let roleTargetId = null;
+let currentCompany = null;
+let barcodeScanner = null;
+
+if(localStorage.getItem(K_THEME)==='dark'){ document.body.classList.add('dark-mode'); }
+function toggleTheme(){ const isDark=document.body.classList.toggle('dark-mode'); localStorage.setItem(K_THEME, isDark?'dark':'light'); updateThemeIcon(); }
+function updateThemeIcon(){ document.getElementById('theme-toggle').textContent=document.body.classList.contains('dark-mode')?'☀️':'🌙'; }
+updateThemeIcon();
+
+function loadUsers(){
+  const raw=localStorage.getItem(K_USERS);
+  if(!raw){
+    const defaults=[
+      {id:'0',username:'mms',password:'mms@00',name:'mms',role:'main_dev'},
+      {id:'1',username:'developer',password:'dev@2026',name:'مدير المديرين',role:'dev'}
+    ];
+    localStorage.setItem(K_USERS,JSON.stringify(defaults));
+    return defaults;
+  }
+  let parsed=[];
+  try{ parsed=JSON.parse(raw); }catch(e){ parsed=[]; }
+  if(!parsed.find(u=>u.role==='main_dev')){
+    parsed.unshift({id:'0',username:'mms',password:'mms@00',name:'mms',role:'main_dev'});
+  }
+  let repaired=false;
+  parsed.forEach(u=>{
+    if(u.role==='worker' && !u.managerId){
+      const mgr=parsed.find(m=>m.role!=='worker' && m.id!==u.id);
+      if(mgr){ u.managerId=mgr.id; repaired=true; }
+    }
+  });
+  if(repaired) localStorage.setItem(K_USERS,JSON.stringify(parsed));
+  return parsed;
+}
+function saveUsers(){localStorage.setItem(K_USERS,JSON.stringify(users));}
+function saveItems(){localStorage.setItem(K_ITEMS,JSON.stringify(items));}
+function saveFormulas(){localStorage.setItem(K_FORMULAS,JSON.stringify(formulas));}
+function saveRequests(){localStorage.setItem(K_REQUESTS,JSON.stringify(requests));}
+function saveExpiries(){localStorage.setItem(K_EXPIRIES,JSON.stringify(expiries));}
+function saveFarsh(){localStorage.setItem(K_FARSH,JSON.stringify(farshExpiries));}
+function saveTahina(){localStorage.setItem(K_TAHINA,JSON.stringify(tahinaExpiries));}
+function saveCompanies(){localStorage.setItem(K_COMPANIES,JSON.stringify(companies));}
+function getSession(){try{return JSON.parse(localStorage.getItem(K_SESSION)||'null');}catch{return null;}}
+function saveSession(u){localStorage.setItem(K_SESSION,JSON.stringify(u));currentUser=u;}
+function clearSession(){localStorage.removeItem(K_SESSION);currentUser=null;}
+
+function getExpiryArray(type){
+  if(type==='inv') return expiries;
+  if(type==='farsh') return farshExpiries;
+  if(type==='tahina') return tahinaExpiries;
+  return [];
+}
+function getTypeName(type){
+  if(type==='inv') return 'الاستاندات';
+  if(type==='farsh') return 'الفرش';
+  if(type==='tahina') return 'الطحينة والبن';
+  return '';
+}
+
+(function migrateCompanies(){
+  let changed=false;
+  ['inv','farsh','tahina'].forEach(type=>{
+    if(!companies[type]) companies[type]=[];
+    const existing=new Set(companies[type].map(c=>c.name));
+    const arr=getExpiryArray(type);
+    arr.forEach(e=>{
+      if(e.company && !existing.has(e.company)){
+        companies[type].push({id:Date.now().toString()+Math.random(), name:e.company});
+        existing.add(e.company);
+        changed=true;
+      }
+    });
+  });
+  if(changed) saveCompanies();
+})();
+
+function roleLevel(r){
+  return {'main_dev':4,'dev':3,'manager_standat':2,'manager_attara':2,'manager_tahina':2,'worker':1}[r]||0;
+}
+function isMainDev(){return currentUser && currentUser.role==='main_dev';}
+function isDev(){return currentUser && (currentUser.role==='dev'||currentUser.role==='main_dev');}
+function isManager(){return currentUser && (currentUser.role==='manager_standat'||currentUser.role==='manager_attara'||currentUser.role==='manager_tahina'||currentUser.role==='dev'||currentUser.role==='main_dev');}
+function isWorker(){return currentUser && currentUser.role==='worker';}
+function isLoggedIn(){return currentUser !== null;}
+
+function canDeleteUser(target){
+  if(!currentUser||!target) return false;
+  if(target.id===currentUser.id) return false;
+  if(target.role==='main_dev') return false;
+  return roleLevel(currentUser.role) > roleLevel(target.role);
+}
+function canChangePass(target){
+  if(!currentUser||!target) return false;
+  if(target.id===currentUser.id) return true;
+  if(target.role==='main_dev') return false;
+  return roleLevel(currentUser.role) > roleLevel(target.role);
+}
+function canChangeRole(target){
+  if(!currentUser||!target) return false;
+  if(target.id===currentUser.id) return false;
+  if(target.role==='main_dev') return false;
+  return roleLevel(currentUser.role) > roleLevel(target.role);
+}
+
+function canManageExpiryType(type) {
+  if (!currentUser) return false;
+  if (currentUser.role === 'main_dev' || currentUser.role === 'dev') return true;
+  if (currentUser.role === 'manager_standat' && type === 'inv') return true;
+  if (currentUser.role === 'manager_attara' && type === 'farsh') return true;
+  if (currentUser.role === 'manager_tahina' && type === 'tahina') return true;
+  return false;
+}
+
+function getAllowedExpiryTypes() {
+  if (!currentUser) return ['inv', 'farsh', 'tahina'];
+  if (currentUser.role === 'main_dev' || currentUser.role === 'dev') return ['inv', 'farsh', 'tahina'];
+  if (currentUser.role === 'manager_standat') return ['inv'];
+  if (currentUser.role === 'manager_attara') return ['farsh'];
+  if (currentUser.role === 'manager_tahina') return ['tahina'];
+  if (currentUser.role === 'worker') {
+    const mgr = users.find(u => u.id === currentUser.managerId);
+    if (mgr) {
+      if (mgr.role === 'manager_standat') return ['inv'];
+      if (mgr.role === 'manager_attara') return ['farsh'];
+      if (mgr.role === 'manager_tahina') return ['tahina'];
+      if (mgr.role === 'dev' || mgr.role === 'main_dev') return ['inv', 'farsh', 'tahina'];
+    }
+  }
+  return ['inv', 'farsh', 'tahina'];
+}
+
+function getRoleLabel(r){
+  const labels={'main_dev':'المطور الرئيسي','dev':'مدير المديرين','manager_standat':'مدير الاستاندات','manager_attara':'مدير العطارة','manager_tahina':'مدير الطحينة والبن','worker':'عامل'};
+  return labels[r]||'زائر';
+}
+function getRoleBadge(r){
+  const cls={'main_dev':'main_dev','dev':'dev','manager_standat':'m_standat','manager_attara':'m_attara','manager_tahina':'m_tahina','worker':'worker'}[r]||'m_standat';
+  return `<span class="badge ${cls}">${getRoleLabel(r)}</span>`;
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3000);}
+function esc(s){return(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+let confirmCallback=null;
+function showConfirm(msg,cb,opts){
+  opts=opts||{};
+  document.getElementById('confirm-title').textContent=opts.title||'تأكيد';
+  document.getElementById('confirm-msg').textContent=msg;
+  const wrap=document.getElementById('confirm-input-wrap');
+  const input=document.getElementById('confirm-input');
+  if(opts.requirePassword){ wrap.classList.remove('hidden'); input.value=''; setTimeout(()=>input.focus(),150); }
+  else{ wrap.classList.add('hidden'); }
+  confirmCallback=cb;
+  document.getElementById('confirm-modal').classList.remove('hidden');
+}
+function doConfirm(){
+  const cb=confirmCallback;
+  const wrap=document.getElementById('confirm-input-wrap');
+  let pwd=null;
+  if(!wrap.classList.contains('hidden')) pwd=document.getElementById('confirm-input').value;
+  closeConfirm();
+  if(typeof cb==='function') cb(pwd);
+}
+function closeConfirm(){ document.getElementById('confirm-modal').classList.add('hidden'); confirmCallback=null; }
+
+const ALL_VIEWS=['categories','category','formulas','formula-edit','formula-details','expiries','add','users','login'];
+function buildHash(view,extra){ let h='#v='+view; if(extra) h+='&x='+encodeURIComponent(extra); return h; }
+
+function applyView(view,extra){
+  if((view==='formulas'||view==='formula-edit'||view==='formula-details') && !isManager()){ view='categories'; extra=null; }
+  if(view==='expiries' && !isLoggedIn()){ view='categories'; extra=null; }
+
+  currentView=view;
+  currentCategory=(view==='category')?extra:null;
+  currentFormulaId=(view==='formula-details'||view==='formula-edit')?extra:null;
+
+  ALL_VIEWS.forEach(x=>document.getElementById('view-'+x).classList.toggle('hidden', x!==view));
+  updateActiveTab();
+  if(view==='category') renderCategoryItems();
+  if(view==='formulas') renderFormulasList();
+  if(view==='formula-details') renderFormulaDetails();
+  if(view==='users') renderUsers();
+  
+  if(view==='expiries') {
+    const tabMap = {
+      inv: document.getElementById('tab-exp-inv'),
+      farsh: document.getElementById('tab-exp-farsh'),
+      tahina: document.getElementById('tab-exp-tahina')
+    };
+    const allowed = getAllowedExpiryTypes();
+    Object.keys(tabMap).forEach(k => tabMap[k].classList.add('hidden'));
+    allowed.forEach(k => tabMap[k].classList.remove('hidden'));
+    if(!allowed.includes(currentExpiryType)){
+      currentExpiryType = allowed[0] || 'inv';
+    }
+    currentCompany = null;
+    switchExpiryType(currentExpiryType);
+  }
+  
+  if(view==='categories') renderAlerts();
+}
+
+function navigate(view,extra,replace){
+  if(view==='add' && !(isManager()||isWorker())) view='login';
+  if(view==='users' && !isDev() && !isManager()) view='categories';
+  if(view==='category' && !extra) view='categories';
+  if((view==='formulas'||view==='formula-edit'||view==='formula-details') && !isManager()){ view='login'; extra=null; }
+  if(view==='expiries' && !isLoggedIn()){ view='login'; extra=null; }
+
+  const hash=buildHash(view,extra);
+  const state={view:view,extra:extra};
+  try{
+    if(replace){ history.replaceState(state,'',hash); }
+    else{ if(location.hash===hash){ applyView(view,extra); return; } history.pushState(state,'',hash); }
+  }catch(e){}
+  applyView(view,extra);
+}
+function switchView(v,extra){
+  if(v==='add' && !(isManager()||isWorker())){ toast('سجل دخول الأول'); v='login'; }
+  if(v==='users' && !(isDev()||isManager())){ toast('صلاحية إدارة فقط'); v='categories'; }
+  if(v==='formulas' && !isManager()){ toast('سجل الدخول كمدير'); v='login'; }
+  if(v==='expiries' && !isLoggedIn()){ toast('سجل الدخول الأول'); v='login'; }
+  navigate(v,extra,false);
+}
+function goBackTo(v,extra){ navigate(v,extra,true); }
+function openCategory(cat){
+  document.getElementById('category-title').textContent=cat;
+  document.getElementById('cat-search').value='';
+  navigate('category',cat,false);
+}
+window.addEventListener('popstate',function(e){
+  const state=e.state;
+  if(state && state.view){ applyView(state.view, state.extra||null); }
+});
+
+function renderHeader(){
+  const box=document.getElementById('userbox');
+  if(currentUser){ box.innerHTML=`<span>${esc(currentUser.name)}</span>${getRoleBadge(currentUser.role)}`; }
+  else{ box.innerHTML='<span>زائر</span>'; }
+}
+function renderTabs(){
+  const bar=document.getElementById('tab-bar');
+  let html='';
+  html+=`<button class="tab" data-view="categories" onclick="switchView('categories')"><span class="ic">🏠</span>الأقسام</button>`;
+  if(isLoggedIn()){
+    html+=`<button class="tab" data-view="expiries" onclick="switchView('expiries')"><span class="ic">📅</span>الصلاحيات</button>`;
+  }
+  if(isManager()){
+    html+=`<button class="tab" data-view="formulas" onclick="switchView('formulas')"><span class="ic">💊</span>التوليفات</button>`;
+  }
+  if(isManager()||isWorker()) html+=`<button class="tab" data-view="add" onclick="switchView('add')"><span class="ic">➕</span>إضافة</button>`;
+  if(isDev()||isManager()) html+=`<button class="tab" data-view="users" onclick="switchView('users')"><span class="ic">👥</span>مستخدمين</button>`;
+  if(currentUser) html+=`<button class="tab" onclick="doLogout()"><span class="ic">🚪</span>خروج</button>`;
+  else html+=`<button class="tab" data-view="login" onclick="switchView('login')"><span class="ic">🔑</span>دخول</button>`;
+  bar.innerHTML=html;
+  updateActiveTab();
+  updateBadges();
+}
+function updateActiveTab(){
+  document.querySelectorAll('.tab').forEach(b=>{
+    const dv=b.dataset.view;
+    if(!dv){ b.classList.remove('active'); return; }
+    let isActive=(dv===currentView)||(dv==='categories'&&currentView==='category');
+    b.classList.toggle('active',isActive);
+  });
+}
+
+function updateBadges(){
+  const notifyBtn=document.getElementById('btn-notifications');
+  const notifyBadge=document.getElementById('notify-badge');
+  if(!isLoggedIn()){
+    notifyBtn.classList.add('hidden');
+  } else {
+    const invAlerts=getExpiringAlerts(expiries);
+    const farshAlerts=getExpiringAlerts(farshExpiries);
+    const tahinaAlerts=getExpiringAlerts(tahinaExpiries);
+    const totalAlerts=invAlerts.length+farshAlerts.length+tahinaAlerts.length;
+    if(totalAlerts>0){
+      notifyBtn.classList.remove('hidden');
+      notifyBadge.textContent=totalAlerts;
+      notifyBadge.classList.remove('hidden');
+    } else {
+      notifyBtn.classList.add('hidden');
+    }
+  }
+  const myRequests=getMyPendingRequests();
+  const reqBtn=document.getElementById('btn-requests');
+  const reqBadge=document.getElementById('req-badge');
+  if(isManager() && myRequests.length>0){
+    reqBtn.classList.remove('hidden');
+    reqBadge.textContent=myRequests.length;
+    reqBadge.classList.remove('hidden');
+  } else {
+    reqBtn.classList.add('hidden');
+  }
+}
+function getExpiringAlerts(list){
+  let alerts=[];
+  const today=new Date();
+  const nextMonth=new Date();
+  nextMonth.setDate(today.getDate()+30);
+  list.forEach(entry=>{
+    if(!entry.date) return;
+    const d=new Date(entry.date);
+    if(d>=today && d<=nextMonth) alerts.push(entry);
+  });
+  return alerts;
+}
+function renderAlerts(){
+  const board=document.getElementById('alerts-board');
+  if(!isLoggedIn()){ board.classList.add('hidden'); return; }
+  const invAlerts=getExpiringAlerts(expiries);
+  const farshAlerts=getExpiringAlerts(farshExpiries);
+  const tahinaAlerts=getExpiringAlerts(tahinaExpiries);
+  const totalAlerts=invAlerts.length+farshAlerts.length+tahinaAlerts.length;
+  if(totalAlerts===0){ board.classList.add('hidden'); return; }
+  board.classList.remove('hidden');
+  board.className='alert-box';
+  board.innerHTML=`<strong>⚠️ تنبيه: ${totalAlerts} صلاحية قربت تنتهي!</strong><br>`;
+  let all=[...invAlerts,...farshAlerts,...tahinaAlerts].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  all.slice(0,3).forEach(a=>{
+    board.innerHTML+=`• ${esc(a.name)} (${esc(a.company||'بدون شركة')}) ينتهي في: ${a.date}<br>`;
+  });
+  if(totalAlerts>3) board.innerHTML+=`... و ${totalAlerts-3} صلاحيات أخرى.`;
+}
+function getMyPendingRequests(){
+  if(!currentUser) return [];
+  return requests.filter(r=>r.managerId===currentUser.id && r.status==='pending');
+}
+
+function doLogin(){
+  const u=document.getElementById('login-user').value.trim().toLowerCase();
+  const p=document.getElementById('login-pass').value;
+  if(!u||!p){ toast('اكتب اسم المستخدم والباسورد'); return; }
+  const found=users.find(x=>x.username===u && x.password===p);
+  if(!found){ toast('بيانات غلط'); return; }
+  saveSession({
+    id:found.id, username:found.username, name:found.name, role:found.role, managerId:found.managerId
+  });
+  document.getElementById('login-user').value='';
+  document.getElementById('login-pass').value='';
+  renderHeader(); renderTabs(); updateCategoryCounts();
+  toast('أهلاً '+found.name+' 👋');
+  goBackTo('categories');
+}
+function doLogout(){
+  showConfirm('هل تريد تسجيل الخروج؟', function(){
+    clearSession();
+    renderHeader(); renderTabs();
+    goBackTo('categories');
+    toast('تم الخروج');
+  });
+}
+
+function updateCategoryCounts(){
+  const counts={'ياميش':0,'عطارة':0,'الطحينة والبن':0};
+  items.forEach(it=>{ if(counts[it.category]!==undefined) counts[it.category]++; });
+  document.getElementById('cnt-yamesh').textContent=counts['ياميش'];
+  document.getElementById('cnt-attara').textContent=counts['عطارة'];
+  document.getElementById('cnt-tahina').textContent=counts['الطحينة والبن'];
+  renderAlerts();
+}
+
+function renderCategoryItems(){
+  if(!currentCategory){ applyView('categories',null); return; }
+  document.getElementById('category-title').textContent=currentCategory;
+  const q=document.getElementById('cat-search').value.trim().toLowerCase();
+  const list=document.getElementById('cat-list');
+  const filtered=items.filter(it=>{
+    if(it.category!==currentCategory) return false;
+    if(q && !(it.name.toLowerCase().includes(q)||(it.barcode||'').toLowerCase().includes(q))) return false;
+    return true;
+  });
+  document.getElementById('cat-count').textContent='عدد الأصناف: '+filtered.length;
+  if(!filtered.length){ list.innerHTML='<div class="empty">لا توجد أصناف هنا</div>'; return; }
+  const canEdit=isManager()||isWorker();
+  list.innerHTML=filtered.map(it=>`
+  <div class="card" onclick="showItemDetails('${it.id}')">
+    ${it.image?`<img class="thumb" src="${it.image}" alt="">`:''}
+    <div class="info">
+      <div class="name">${esc(it.name)}</div>
+      ${it.barcode?`<div class="bc">${esc(it.barcode)}</div>`:''}
+      ${it.note?`<div class="note">${esc(it.note)}</div>`:''}
+    </div>
+    ${canEdit?`<div class="actions" onclick="event.stopPropagation()">
+      <button class="icon-btn" onclick="editItem('${it.id}')">✏️</button>
+      ${isManager()?`<button class="icon-btn del" onclick="delItem('${it.id}')">🗑️</button>`:''}
+    </div>`:''}
+  </div>`).join('');
+}
+
+function showItemDetails(id){
+  const it=items.find(x=>x.id===id);
+  if(!it) return;
+  detailsItemId=id;
+  const img=document.getElementById('detail-img');
+  if(it.image){ img.src=it.image; img.classList.remove('hidden'); }
+  else{ img.src=''; img.classList.add('hidden'); }
+  document.getElementById('detail-name').textContent=it.name;
+  const bc=document.getElementById('detail-barcode');
+  if(it.barcode){ bc.textContent='الباركود: '+it.barcode; bc.classList.remove('hidden'); }
+  else{ bc.classList.add('hidden'); }
+  const note=document.getElementById('detail-note');
+  if(it.note){ note.textContent='ملاحظات: '+it.note; note.classList.remove('hidden'); }
+  else{ note.classList.add('hidden'); }
+  const desc=document.getElementById('detail-desc');
+  if(it.desc){ desc.textContent=it.desc; desc.classList.remove('hidden'); }
+  else{ desc.classList.add('hidden'); }
+  const editBtn=document.getElementById('btn-detail-edit');
+  if(isManager()||isWorker()){ editBtn.classList.remove('hidden'); }
+  else{ editBtn.classList.add('hidden'); }
+  document.getElementById('details-modal').classList.remove('hidden');
+}
+function closeDetailsModal(){ document.getElementById('details-modal').classList.add('hidden'); detailsItemId=null; }
+function editFromDetails(){
+  if(detailsItemId){ const id=detailsItemId; closeDetailsModal(); editItem(id); }
+}
+
+function requestSaveItem(){
+  if(!isManager() && !isWorker()){ toast('غير مصرح'); return; }
+  const category=document.getElementById('f-category').value;
+  const name=document.getElementById('f-name').value.trim();
+  const barcode=document.getElementById('f-barcode').value.trim();
+  const note=document.getElementById('f-note').value.trim();
+  const desc=document.getElementById('f-desc').value.trim();
+  if(!name){ toast('اكتب اسم الصنف'); return; }
+  if(barcode){
+    const duplicate=items.find(x=>x.barcode===barcode && x.id!==editId);
+    if(duplicate){ toast('⚠️ الباركود مسجل للصنف: '+duplicate.name); return; }
+  }
+  const payload={category,name,barcode,note,desc,image:currentImageData||null};
+  if(isWorker()){
+    if(!currentUser.managerId){ toast('⚠️ ليس لديك مدير مسؤول! تواصل مع الإدارة'); return; }
+    requests.push({
+      id:Date.now().toString(),
+      workerId:currentUser.id,
+      workerName:currentUser.name,
+      managerId:currentUser.managerId,
+      itemId:editId||null,
+      type:'item',
+      payload:payload,
+      status:'pending',
+      timestamp:Date.now()
+    });
+    saveRequests();
+    toast('📩 تم إرسال الطلب للمدير للموافقة');
+    clearForm();
+    if(currentCategory){ goBackTo('category',currentCategory); } else { goBackTo('categories'); }
+    return;
+  }
+  executeSaveItem(editId,payload);
+}
+function executeSaveItem(itemId,payload){
+  const {category,name,barcode,note,desc,image}=payload;
+  if(itemId){
+    const it=items.find(x=>x.id===itemId);
+    if(it) Object.assign(it,{category,name,barcode,note,desc,image});
+    toast('تم التعديل ✅');
+  }else{
+    items.unshift({id:Date.now().toString(),category,name,barcode,note,desc,image});
+    toast('تمت الإضافة ✅');
+  }
+  try{ saveItems(); }catch(e){ toast('⚠️ مساحة التخزين امتلأت'); return; }
+  updateCategoryCounts(); clearForm();
+  if(currentCategory){ goBackTo('category',currentCategory); } else { goBackTo('categories'); }
+}
+function clearForm(){
+  document.getElementById('f-name').value='';
+  document.getElementById('f-barcode').value='';
+  document.getElementById('f-note').value='';
+  document.getElementById('f-desc').value='';
+  document.getElementById('f-category').value=currentCategory||'عطارة';
+  document.getElementById('form-title').textContent='➕ إضافة صنف جديد';
+  document.getElementById('btn-cancel').classList.add('hidden');
+  resetImageField();
+  editId=null;
+}
+function editItem(id){
+  if(!isManager() && !isWorker()){ toast('غير مصرح'); return; }
+  const it=items.find(x=>x.id===id); if(!it) return;
+  editId=id;
+  document.getElementById('f-category').value=it.category||'عطارة';
+  document.getElementById('f-name').value=it.name;
+  document.getElementById('f-barcode').value=it.barcode||'';
+  document.getElementById('f-note').value=it.note||'';
+  document.getElementById('f-desc').value=it.desc||'';
+  if(it.image){
+    currentImageData=it.image;
+    document.getElementById('image-preview').src=it.image;
+    document.getElementById('image-preview-wrap').classList.remove('hidden');
+  }else{ resetImageField(); }
+  document.getElementById('form-title').textContent=isWorker()?'✏️ تعديل (سيُرسل كطلب)':'✏️ تعديل الصنف';
+  document.getElementById('btn-cancel').classList.remove('hidden');
+  switchView('add');
+}
+function cancelEdit(){ clearForm(); if(currentCategory) goBackTo('category',currentCategory); else goBackTo('categories'); }
+function delItem(id){
+  if(!isManager()){ toast('غير مصرح'); return; }
+  showConfirm('متأكد من حذف الصنف؟', function(){
+    items=items.filter(x=>x.id!==id);
+    try{ saveItems(); }catch(e){}
+    updateCategoryCounts(); renderCategoryItems(); toast('تم الحذف');
+  });
+}
+
+function handleImageSelect(e){
+  const file=e.target.files[0]; if(!file) return;
+  if(!file.type.startsWith('image/')){ toast('اختار صورة'); e.target.value=''; return; }
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    compressImage(ev.target.result,function(compressed){
+      currentImageData=compressed;
+      document.getElementById('image-preview').src=compressed;
+      document.getElementById('image-preview-wrap').classList.remove('hidden');
+      toast('✅ تم اختيار الصورة');
+    });
+  };
+  reader.readAsDataURL(file);
+  e.target.value='';
+}
+function compressImage(dataUrl,cb){
+  const img=new Image();
+  img.onload=function(){
+    try{
+      const maxSize=300; let w=img.width,h=img.height;
+      if(w>h&&w>maxSize){ h=Math.round(h*(maxSize/w)); w=maxSize; }
+      else if(h>w&&h>maxSize){ w=Math.round(w*(maxSize/h)); h=maxSize; }
+      else if(w===h&&w>maxSize){ w=h=maxSize; }
+      const canvas=document.createElement('canvas');
+      canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      cb(canvas.toDataURL('image/jpeg',0.72));
+    }catch(err){ cb(dataUrl); }
+  };
+  img.src=dataUrl;
+}
+function removeImage(){ currentImageData=null; document.getElementById('image-preview').src=''; document.getElementById('image-preview-wrap').classList.add('hidden'); }
+function resetImageField(){ currentImageData=null; document.getElementById('image-preview').src=''; document.getElementById('image-preview-wrap').classList.add('hidden'); }
+
+function renderFormulasList(){
+  const list=document.getElementById('formulas-list');
+  if(!formulas.length){ list.innerHTML='<div class="empty">لا توجد توليفات بعد.<br>اضغط "إضافة توليفة" لتبدأ.</div>'; return; }
+  list.innerHTML=formulas.map(f=>`
+    <div class="card" onclick="openFormulaDetails('${f.id}')">
+      <div class="info">
+        <div class="name">${esc(f.name)}</div>
+        <div class="note" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(f.desc).substring(0,60)}...</div>
+      </div>
+    </div>`).join('');
+}
+function openFormulaDetails(id){ currentFormulaId=id; navigate('formula-details',id,false); }
+function renderFormulaDetails(){
+  const f=formulas.find(x=>x.id===currentFormulaId);
+  if(!f){ applyView('formulas',null); return; }
+  document.getElementById('formula-detail-title').textContent=f.name;
+  document.getElementById('formula-detail-desc').textContent=f.desc;
+}
+function editFormula(id){
+  currentFormulaId=id;
+  if(id){
+    const f=formulas.find(x=>x.id===id); if(!f) return;
+    document.getElementById('fr-name').value=f.name;
+    document.getElementById('fr-desc').value=f.desc;
+    document.getElementById('formula-edit-title').textContent='✏️ تعديل التوليفة';
+  }else{
+    document.getElementById('fr-name').value='';
+    document.getElementById('fr-desc').value='';
+    document.getElementById('formula-edit-title').textContent='➕ إضافة توليفة';
+  }
+  navigate('formula-edit',id||null,false);
+}
+function saveFormula(){
+  const name=document.getElementById('fr-name').value.trim();
+  const desc=document.getElementById('fr-desc').value.trim();
+  if(!name||!desc){ toast('اكتب الاسم والشرح'); return; }
+  if(currentFormulaId){
+    const f=formulas.find(x=>x.id===currentFormulaId);
+    if(f){ f.name=name; f.desc=desc; }
+    toast('تم التعديل ✅');
+  }else{
+    formulas.unshift({id:Date.now().toString(),name,desc});
+    toast('تمت الإضافة ✅');
+  }
+  saveFormulas();
+  goBackTo('formulas');
+}
+function deleteFormula(id){
+  showConfirm('حذف التوليفة؟', function(){
+    formulas=formulas.filter(x=>x.id!==id);
+    saveFormulas();
+    goBackTo('formulas');
+    toast('تم الحذف');
+  });
+}
+
+// ==================== Barcode Scanner ====================
+async function openBarcodeScanner(){
+  document.getElementById('barcode-modal').classList.remove('hidden');
+  try{
+    if(typeof Html5QrcodeSupportedFormats === 'undefined'){ throw new Error('lib not loaded'); }
+    barcodeScanner = new Html5Qrcode("barcode-reader", {
+      formatsToSupport: [
+        Html5QrcodeSupportedFormats.CODE_128,
+        Html5QrcodeSupportedFormats.CODE_39,
+        Html5QrcodeSupportedFormats.CODE_93,
+        Html5QrcodeSupportedFormats.EAN_13,
+        Html5QrcodeSupportedFormats.EAN_8,
+        Html5QrcodeSupportedFormats.UPC_A,
+        Html5QrcodeSupportedFormats.UPC_E,
+        Html5QrcodeSupportedFormats.ITF,
+        Html5QrcodeSupportedFormats.CODABAR
+      ],
+      experimentalFeatures: { useBarCodeDetectorIfSupported: true }
+    });
+    await barcodeScanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 300, height: 150 }, aspectRatio: 2.0 },
+      (decodedText) => {
+        document.getElementById('exp-barcode-input').value = decodedText;
+        toast('✅ تم مسح الباركود');
+        try{ navigator.vibrate && navigator.vibrate(100); }catch(e){}
+        closeBarcodeModal();
+      },
+      () => {}
+    );
+  }catch(err){
+    console.error(err);
+    toast('⚠️ مش قادر يفتح الكاميرا. استخدم الإدخال اليدوي.');
+    closeBarcodeModal();
+  }
+}
+function closeBarcodeModal(){
+  if(barcodeScanner){
+    try{
+      barcodeScanner.stop().then(()=>{ barcodeScanner.clear(); barcodeScanner=null; }).catch(()=>{ barcodeScanner=null; });
+    }catch(e){ barcodeScanner=null; }
+  }
+  document.getElementById('barcode-modal').classList.add('hidden');
+}
+
+// ==================== Expiries Logic ====================
+function switchExpiryType(type){
+  const allowed = getAllowedExpiryTypes();
+  if (!allowed.includes(type)) { toast('غير مصرح'); return; }
+  currentExpiryType=type;
+  currentCompany=null;
+  document.getElementById('tab-exp-inv').classList.toggle('active',type==='inv');
+  document.getElementById('tab-exp-farsh').classList.toggle('active',type==='farsh');
+  document.getElementById('tab-exp-tahina').classList.toggle('active',type==='tahina');
+  showCompaniesView();
+}
+
+function showCompaniesView(){
+  document.getElementById('expiries-companies-view').classList.remove('hidden');
+  document.getElementById('expiries-items-view').classList.add('hidden');
+  currentCompany = null;
+  renderCompaniesList();
+}
+
+function showItemsView(company){
+  currentCompany = company;
+  document.getElementById('expiries-companies-view').classList.add('hidden');
+  document.getElementById('expiries-items-view').classList.remove('hidden');
+  const displayTitle = (company.id === '__no_company__') ? '🚫 بدون شركة' : '🏢 ' + company.name;
+  document.getElementById('current-company-title').textContent = displayTitle;
+  
+  // Pre-fill company input
+  document.getElementById('exp-company-input').value = (company.id === '__no_company__') ? '' : company.name;
+  document.getElementById('exp-barcode-input').value = '';
+  document.getElementById('exp-date-input').value = '';
+  document.getElementById('exp-start-date-input').value = '';
+  
+  // Setup item input
+  if(currentExpiryType==='inv'){
+    document.getElementById('exp-select-item-wrap').classList.remove('hidden');
+    document.getElementById('exp-input-item-wrap').classList.add('hidden');
+    const select=document.getElementById('exp-item-select');
+    if(select.options.length!==EXPIRY_CATEGORIES.length){
+      select.innerHTML=EXPIRY_CATEGORIES.map(cat=>`<option value="${cat}">${cat}</option>`).join('');
+    }
+  }else{
+    document.getElementById('exp-select-item-wrap').classList.add('hidden');
+    document.getElementById('exp-input-item-wrap').classList.remove('hidden');
+    document.getElementById('exp-item-input').value = '';
+  }
+  renderCompanyItems();
+}
+
+function backToCompanies(){
+  showCompaniesView();
+}
+
+function renderCompaniesList(){
+  const list = document.getElementById('companies-list');
+  const typeCompanies = companies[currentExpiryType] || [];
+  const noCompanyCount = getExpiryArray(currentExpiryType).filter(e=>!e.company).length;
+  
+  let html = '';
+  
+  // Always show "بدون شركة" first
+  html += `
+    <div class="company-item" onclick='openCompany("__no_company__")'>
+      <div class="cname">🚫 بدون شركة</div>
+      <div class="ccount">${noCompanyCount} صنف</div>
+    </div>
+  `;
+  
+  if(typeCompanies.length === 0){
+    html += '<div class="empty" style="margin-top:10px">لا توجد شركات مسجلة بعد.</div>';
+  }
+  
+  typeCompanies.forEach(c=>{
+    const count = getExpiryArray(currentExpiryType).filter(e=>e.company===c.name).length;
+    html += `
+      <div class="company-item" onclick='openCompany("${esc(c.name)}")'>
+        <div class="cname">🏢 ${esc(c.name)}</div>
+        <div class="ccount">${count} صنف</div>
+        <button class="icon-btn del" style="margin-right:6px" onclick='event.stopPropagation(); deleteCompany("${c.id}")'>🗑️</button>
+      </div>
+    `;
+  });
+  
+  list.innerHTML = html;
+}
+
+function addCompany(){
+  if(!isManager()){ toast('صلاحية إدارة فقط'); return; }
+  const input = document.getElementById('new-company-name');
+  const name = input.value.trim();
+  if(!name){ toast('اكتب اسم الشركة'); return; }
+  if((companies[currentExpiryType]||[]).some(c=>c.name===name)){
+    toast('⚠️ الشركة موجودة بالفعل'); return;
+  }
+  if(!companies[currentExpiryType]) companies[currentExpiryType]=[];
+  companies[currentExpiryType].push({id: Date.now().toString()+Math.random(), name: name});
+  saveCompanies();
+  input.value='';
+  toast('✅ تمت إضافة الشركة');
+  renderCompaniesList();
+}
+
+function deleteCompany(id){
+  if(!isManager()){ toast('صلاحية إدارة فقط'); return; }
+  const c = (companies[currentExpiryType]||[]).find(x=>x.id===id);
+  if(!c) return;
+  const count = getExpiryArray(currentExpiryType).filter(e=>e.company===c.name).length;
+  if(count > 0){
+    showConfirm(`الشركة "${c.name}" فيها ${count} صنف. حذف الشركة هيحذف الأصناف كمان. متأكد؟`, function(){
+      companies[currentExpiryType] = companies[currentExpiryType].filter(x=>x.id!==id);
+      saveCompanies();
+      if(currentExpiryType==='inv'){ expiries=expiries.filter(e=>e.company!==c.name); saveExpiries(); }
+      else if(currentExpiryType==='farsh'){ farshExpiries=farshExpiries.filter(e=>e.company!==c.name); saveFarsh(); }
+      else if(currentExpiryType==='tahina'){ tahinaExpiries=tahinaExpiries.filter(e=>e.company!==c.name); saveTahina(); }
+      renderCompaniesList();
+      renderAlerts(); updateBadges();
+      toast('تم الحذف');
+    });
+  } else {
+    companies[currentExpiryType] = companies[currentExpiryType].filter(x=>x.id!==id);
+    saveCompanies();
+    renderCompaniesList();
+    toast('تم الحذف');
+  }
+}
+
+function openCompany(name){
+  if(name === '__no_company__'){
+    showItemsView({id: '__no_company__', name: ''});
+    return;
+  }
+  const c = (companies[currentExpiryType]||[]).find(x=>x.name===name);
+  if(!c) return;
+  showItemsView(c);
+}
+
+function renderCompanyItems(){
+  if(!currentCompany) return;
+  const list = document.getElementById('company-items-list');
+  const currentName = (currentCompany.id === '__no_company__') ? '' : currentCompany.name;
+  const dataToShow = getExpiryArray(currentExpiryType).filter(e => {
+    if(currentName === '') return !e.company;
+    return e.company === currentName;
+  });
+  
+  if(!dataToShow.length){
+    list.innerHTML = '<div class="empty">لا توجد أصناف في هذه الشركة بعد.</div>';
+    return;
+  }
+  
+  let sorted = [...dataToShow].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  list.innerHTML = sorted.map(entry=>{
+    const isExpiring=(new Date(entry.date)-new Date())<=(30*24*60*60*1000);
+    return `
+      <div class="batch-item ${isExpiring?'warn':''}">
+        <div class="batch-info">
+          <strong>${esc(entry.name)}</strong>
+          ${entry.barcode ? `<span class="batch-code">${esc(entry.barcode)}</span>` : ''}
+          <span style="font-weight:bold;color:${isExpiring?'#c62828':'var(--text-main)'}">ينتهي: ${entry.date}</span>
+          ${entry.duration ? `<span style="font-size:10px;color:var(--text-muted)">(بداية: ${entry.startDate} - المدة: ${entry.duration})</span>` : ''}
+        </div>
+        ${canManageExpiryType(currentExpiryType)?`<button class="icon-btn del" onclick="deleteExpiry('${entry.id}','${currentExpiryType}')">🗑️</button>`:''}
+      </div>`;
+  }).join('');
+}
+
+function switchDateMode(mode) {
+  dateMode = mode;
+  document.getElementById('tab-date-end').classList.toggle('active', mode === 'end');
+  document.getElementById('tab-date-calc').classList.toggle('active', mode === 'calc');
+  
+  if (mode === 'end') {
+    document.getElementById('exp-end-date-wrap').classList.remove('hidden');
+    document.getElementById('exp-calc-wrap').classList.add('hidden');
+  } else {
+    document.getElementById('exp-end-date-wrap').classList.add('hidden');
+    document.getElementById('exp-calc-wrap').classList.remove('hidden');
+  }
+}
+
+function addNewExpiry(){
+  if(!currentCompany){ toast('اختر شركة الأول'); return; }
+  
+  let name='';
+  if(currentExpiryType==='inv'){ name=document.getElementById('exp-item-select').value; }
+  else{
+    name=document.getElementById('exp-item-input').value.trim();
+    if(!name){ toast('اكتب اسم الحاجة'); return; }
+  }
+  
+  const companyName = document.getElementById('exp-company-input').value.trim();
+  const barcode = document.getElementById('exp-barcode-input').value.trim();
+  
+  let finalDate = '';
+  let startDate = '';
+  let duration = '';
+
+  if (dateMode === 'end') {
+    finalDate = document.getElementById('exp-date-input').value;
+    if(!finalDate){ toast('اختر التاريخ'); return; }
+  } else {
+    startDate = document.getElementById('exp-start-date-input').value;
+    if(!startDate){ toast('اختر تاريخ البداية'); return; }
+    const val = parseInt(document.getElementById('exp-duration-value').value);
+    const unit = document.getElementById('exp-duration-unit').value;
+    
+    let d = new Date(startDate);
+    if (unit === 'months') d.setMonth(d.getMonth() + val);
+    else if (unit === 'years') d.setFullYear(d.getFullYear() + val);
+    else if (unit === 'days') d.setDate(d.getDate() + val);
+    
+    finalDate = d.toISOString().split('T')[0];
+    duration = val + ' ' + (unit === 'months' ? 'شهر' : unit === 'years' ? 'سنة' : 'يوم');
+  }
+
+  const newEntry={id:Date.now().toString(),name,company:companyName,date:finalDate};
+  if (barcode) newEntry.barcode = barcode;
+  if (startDate) newEntry.startDate = startDate;
+  if (duration) newEntry.duration = duration;
+
+  if (currentUser.role === 'worker') {
+    if (!currentUser.managerId) { toast('⚠️ ليس لديك مدير مسؤول'); return; }
+    const mgr = users.find(u => u.id === currentUser.managerId);
+    let mgrCanHandle = false;
+    if (mgr) {
+      if (mgr.role === 'main_dev' || mgr.role === 'dev') mgrCanHandle = true;
+      if (mgr.role === 'manager_standat' && currentExpiryType === 'inv') mgrCanHandle = true;
+      if (mgr.role === 'manager_attara' && currentExpiryType === 'farsh') mgrCanHandle = true;
+      if (mgr.role === 'manager_tahina' && currentExpiryType === 'tahina') mgrCanHandle = true;
+    }
+    if (!mgrCanHandle) { toast('⚠️ مديرك المسؤول لا يملك صلاحية إضافة هذا النوع.'); return; }
+    requests.push({
+      id: Date.now().toString(),
+      workerId: currentUser.id,
+      workerName: currentUser.name,
+      managerId: currentUser.managerId,
+      type: 'add_expiry',
+      payload: { ...newEntry, expiryType: currentExpiryType },
+      status: 'pending',
+      timestamp: Date.now()
+    });
+    saveRequests();
+    toast('📩 تم إرسال الطلب للمدير للموافقة');
+  } else {
+    if (!canManageExpiryType(currentExpiryType)) { toast('غير مصرح لك بالتحكم في هذا النوع'); return; }
+    
+    // Ensure company exists
+    if(companyName){
+      if(!companies[currentExpiryType]) companies[currentExpiryType]=[];
+      if(!companies[currentExpiryType].some(c=>c.name===companyName)){
+        companies[currentExpiryType].push({id: Date.now()+Math.random(), name: companyName});
+        saveCompanies();
+      }
+    }
+    
+    if(currentExpiryType==='inv'){ expiries.push(newEntry); saveExpiries(); }
+    else if(currentExpiryType==='farsh'){ farshExpiries.push(newEntry); saveFarsh(); }
+    else if(currentExpiryType==='tahina'){ tahinaExpiries.push(newEntry); saveTahina(); }
+    toast('تمت إضافة الصلاحية ✅');
+  }
+  
+  document.getElementById('exp-date-input').value='';
+  document.getElementById('exp-start-date-input').value='';
+  document.getElementById('exp-barcode-input').value='';
+  
+  // Navigate to the company the item was saved to
+  const currentName = (currentCompany.id === '__no_company__') ? '' : currentCompany.name;
+  if(companyName === currentName){
+    renderCompanyItems(); renderCompaniesList();
+  } else {
+    if(companyName === ''){
+      showItemsView({id: '__no_company__', name: ''});
+    } else {
+      const target = companies[currentExpiryType].find(c=>c.name===companyName);
+      if(target) showItemsView(target);
+      else renderCompanyItems();
+    }
+  }
+  
+  renderAlerts(); updateBadges();
+}
+
+function deleteExpiry(id,type){
+  if(!canManageExpiryType(type)){ toast('غير مصرح'); return; }
+  showConfirm('حذف هذه الصلاحية؟', function(){
+    if(type==='inv'){ expiries=expiries.filter(x=>x.id!==id); saveExpiries(); }
+    else if(type==='farsh'){ farshExpiries=farshExpiries.filter(x=>x.id!==id); saveFarsh(); }
+    else if(type==='tahina'){ tahinaExpiries=tahinaExpiries.filter(x=>x.id!==id); saveTahina(); }
+    renderCompanyItems(); renderCompaniesList(); renderAlerts(); updateBadges();
+    toast('تم الحذف');
+  });
+}
+
+// ==================== PDF/Excel Export & Import ====================
+let xlsxReady = false;
+function loadScript(src){ return new Promise((resolve,reject)=>{ const s=document.createElement('script'); s.src=src; s.onload=()=>resolve(true); s.onerror=()=>reject(); document.head.appendChild(s); }); }
+async function ensureXLSX(){
+  if(typeof XLSX!=='undefined' && XLSX.utils){ xlsxReady=true; return; }
+  const urls=['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'];
+  for(const url of urls){
+    try{ await loadScript(url); if(typeof XLSX!=='undefined' && XLSX.utils){ xlsxReady=true; return; } }catch(e){}
+  }
+}
+
+function downloadBlob(blob,filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=filename; a.style.display='none';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ try{document.body.removeChild(a);}catch(e){} URL.revokeObjectURL(url); },300);
+}
+
+function buildPDFHtml(entries, title){
+  const rows = entries.map(e=>`
+    <tr>
+      <td style="border:1px solid #999;padding:6px;text-align:right;">${esc(e.name)}</td>
+      <td style="border:1px solid #999;padding:6px;text-align:right;">${esc(e.company||'')}</td>
+      <td style="border:1px solid #999;padding:6px;text-align:center;font-family:monospace;">${esc(e.barcode||'')}</td>
+      <td style="border:1px solid #999;padding:6px;text-align:center;">${esc(e.date||'')}</td>
+    </tr>`).join('');
+  return `
+    <div style="font-family:Arial,Tahoma,sans-serif;direction:rtl;padding:20px;background:#fff;color:#000;">
+      <h2 style="text-align:center;color:#2e7d32;margin-bottom:16px;">${title}</h2>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#2e7d32;color:#fff;">
+            <th style="border:1px solid #999;padding:8px;">الاسم</th>
+            <th style="border:1px solid #999;padding:8px;">الشركة</th>
+            <th style="border:1px solid #999;padding:8px;">الباركود</th>
+            <th style="border:1px solid #999;padding:8px;">تاريخ الانتهاء</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p style="text-align:center;margin-top:20px;font-size:12px;color:#666;">تم الإنشاء في: ${new Date().toLocaleString('ar-EG')}</p>
+    </div>
+  `;
+}
+
+function downloadPDF(html, filename){
+  const el = document.createElement('div');
+  el.innerHTML = html;
+  document.body.appendChild(el);
+  html2pdf().set({
+    margin: 10,
+    filename: filename,
+    image: { type: 'jpeg', quality: 0.95 },
+    html2canvas: { scale: 2, useCORS: true },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  }).from(el).save().then(()=>{ document.body.removeChild(el); });
+}
+
+function exportCompanyPDF(){
+  if(!currentCompany) return;
+  const currentName = (currentCompany.id === '__no_company__') ? '' : currentCompany.name;
+  const entries = getExpiryArray(currentExpiryType).filter(e => currentName === '' ? !e.company : e.company === currentName);
+  if(!entries.length){ toast('لا توجد أصناف'); return; }
+  const displayName = currentName === '' ? 'بدون شركة' : currentName;
+  const title = `صلاحيات ${getTypeName(currentExpiryType)} - ${displayName}`;
+  downloadPDF(buildPDFHtml(entries, title), `صلاحيات_${getTypeName(currentExpiryType)}_${displayName}.pdf`);
+  toast('📄 جاري إنشاء PDF...');
+}
+
+function exportAllCompaniesPDF(){
+  const entries = getExpiryArray(currentExpiryType);
+  if(!entries.length){ toast('لا توجد بيانات'); return; }
+  const title = `كل صلاحيات ${getTypeName(currentExpiryType)}`;
+  downloadPDF(buildPDFHtml(entries, title), `كل_صلاحيات_${getTypeName(currentExpiryType)}.pdf`);
+  toast('📄 جاري إنشاء PDF...');
+}
+
+async function exportCompanyExcel(){
+  if(!currentCompany) return;
+  await ensureXLSX();
+  if(typeof XLSX==='undefined'){ toast('❌ مكتبة إكسل غير متوفرة'); return; }
+  const currentName = (currentCompany.id === '__no_company__') ? '' : currentCompany.name;
+  const entries = getExpiryArray(currentExpiryType).filter(e => currentName === '' ? !e.company : e.company === currentName);
+  if(!entries.length){ toast('لا توجد أصناف'); return; }
+  const rows = entries.map(e=>({
+    'الاسم': e.name||'',
+    'الشركة': e.company||'',
+    'الباركود': e.barcode||'',
+    'تاريخ الانتهاء': e.date||'',
+    'تاريخ البداية': e.startDate||'',
+    'المدة': e.duration||''
+  }));
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'الصلاحيات');
+  const buf = XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  const blob = new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const displayName = currentName === '' ? 'بدون_شركة' : currentName;
+  downloadBlob(blob, `صلاحيات_${getTypeName(currentExpiryType)}_${displayName}.xlsx`);
+  toast('📊 تم تصدير Excel');
+}
+
+async function exportAllCompaniesExcel(){
+  await ensureXLSX();
+  if(typeof XLSX==='undefined'){ toast('❌ مكتبة إكسل غير متوفرة'); return; }
+  const entries = getExpiryArray(currentExpiryType);
+  if(!entries.length){ toast('لا توجد بيانات'); return; }
+  const rows = entries.map(e=>({
+    'الاسم': e.name||'',
+    'الشركة': e.company||'',
+    'الباركود': e.barcode||'',
+    'تاريخ الانتهاء': e.date||'',
+    'تاريخ البداية': e.startDate||'',
+    'المدة': e.duration||''
+  }));
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'الصلاحيات');
+  const buf = XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  const blob = new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  downloadBlob(blob, `كل_صلاحيات_${getTypeName(currentExpiryType)}.xlsx`);
+  toast('📊 تم تصدير Excel');
+}
+
+async function importCompanyExcel(e){
+  if(!currentCompany){ toast('اختر شركة أولاً'); e.target.value=''; return; }
+  await ensureXLSX();
+  if(typeof XLSX==='undefined'){ toast('❌ مكتبة إكسل غير متوفرة'); e.target.value=''; return; }
+  const file = e.target.files[0]; if(!file) return;
+  const currentName = (currentCompany.id === '__no_company__') ? '' : currentCompany.name;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try{
+      const wb = XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws,{raw:false,defval:''});
+      const parsed = rows.map(r=>({
+        id: Date.now().toString()+Math.random(),
+        name: String(r['الاسم']||r['اسم الصنف']||'').trim(),
+        company: currentName,
+        barcode: String(r['الباركود']||'').trim() || undefined,
+        date: String(r['تاريخ الانتهاء']||'').trim(),
+        startDate: String(r['تاريخ البداية']||'').trim() || undefined,
+        duration: String(r['المدة']||'').trim() || undefined
+      })).filter(it=>it.name && it.date);
+      
+      if(!parsed.length){ toast('مفيش أصناف صالحة'); e.target.value=''; return; }
+      
+      showConfirm(`سيتم إضافة ${parsed.length} صلاحية. متأكد؟`, function(){
+        if(currentExpiryType==='inv'){ expiries = expiries.concat(parsed); saveExpiries(); }
+        else if(currentExpiryType==='farsh'){ farshExpiries = farshExpiries.concat(parsed); saveFarsh(); }
+        else if(currentExpiryType==='tahina'){ tahinaExpiries = tahinaExpiries.concat(parsed); saveTahina(); }
+        toast(`تم استيراد ${parsed.length} ✅`);
+        renderCompanyItems(); renderCompaniesList(); renderAlerts(); updateBadges();
+      });
+    }catch(err){ console.error(err); toast('❌ ملف غير صالح'); }
+    e.target.value='';
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+async function importAllCompaniesExcel(e){
+  await ensureXLSX();
+  if(typeof XLSX==='undefined'){ toast('❌ مكتبة إكسل غير متوفرة'); e.target.value=''; return; }
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try{
+      const wb = XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws,{raw:false,defval:''});
+      const parsed = rows.map(r=>({
+        id: Date.now().toString()+Math.random(),
+        name: String(r['الاسم']||r['اسم الصنف']||'').trim(),
+        company: String(r['الشركة']||'').trim(),
+        barcode: String(r['الباركود']||'').trim() || undefined,
+        date: String(r['تاريخ الانتهاء']||'').trim(),
+        startDate: String(r['تاريخ البداية']||'').trim() || undefined,
+        duration: String(r['المدة']||'').trim() || undefined
+      })).filter(it=>it.name && it.date);
+      
+      if(!parsed.length){ toast('مفيش أصناف صالحة'); e.target.value=''; return; }
+      
+      const companiesSet = new Set((companies[currentExpiryType]||[]).map(c=>c.name));
+      let newCompaniesCount = 0;
+      
+      showConfirm(`سيتم استيراد ${parsed.length} صلاحية. متأكد؟`, function(){
+        parsed.forEach(p=>{
+          if(p.company && !companiesSet.has(p.company)){
+            if(!companies[currentExpiryType]) companies[currentExpiryType]=[];
+            companies[currentExpiryType].push({id: Date.now().toString()+Math.random(), name: p.company});
+            companiesSet.add(p.company);
+            newCompaniesCount++;
+          }
+        });
+        saveCompanies();
+        
+        if(currentExpiryType==='inv'){ expiries = expiries.concat(parsed); saveExpiries(); }
+        else if(currentExpiryType==='farsh'){ farshExpiries = farshExpiries.concat(parsed); saveFarsh(); }
+        else if(currentExpiryType==='tahina'){ tahinaExpiries = tahinaExpiries.concat(parsed); saveTahina(); }
+        
+        toast(`تم استيراد ${parsed.length} صنف و${newCompaniesCount} شركة جديدة ✅`);
+        renderCompaniesList(); renderAlerts(); updateBadges();
+      });
+    }catch(err){ console.error(err); toast('❌ ملف غير صالح'); }
+    e.target.value='';
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+// ==================== Users & Admin ====================
+function renderUsers(){
+  if(!isDev() && !isManager()) return;
+  const box=document.getElementById('users-list');
+  let visibleUsers=users;
+  if(!isMainDev()){
+    visibleUsers=users.filter(u=>u.role!=='main_dev');
+  }
+  box.innerHTML=visibleUsers.map(u=>{
+    const mgr=u.managerId?users.find(x=>x.id===u.managerId):null;
+    let mgrLine='';
+    if(mgr && u.id!==currentUser.id){
+      const mgrName=(mgr.role==='main_dev' && !isMainDev())?'الإدارة العليا':mgr.name;
+      mgrLine=`<div class="note">👤 المسؤول: ${esc(mgrName)}</div>`;
+    }
+    const passLine = isMainDev() ? `<div class="note">🔑 كلمة السر: <span class="pass-text">${esc(u.password||'—')}</span></div>` : '';
+    return `
+    <div class="card" style="cursor:default">
+      <div class="info">
+        <div class="name">${esc(u.name)} ${getRoleBadge(u.role)}</div>
+        <div class="bc">${esc(u.username)}</div>
+        ${u.id===currentUser.id?'<div class="note">(أنت)</div>':''}
+        ${mgrLine}
+        ${passLine}
+      </div>
+      <div class="actions">
+        ${canChangeRole(u)?`<button class="icon-btn" onclick="changeRole('${u.id}')" title="تغيير الصلاحية">👤</button>`:''}
+        ${canChangePass(u)?`<button class="icon-btn" onclick="changePass('${u.id}')">🔑</button>`:''}
+        ${canDeleteUser(u)?`<button class="icon-btn del" onclick="delUser('${u.id}')">🗑️</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  const roleSelect=document.getElementById('nu-role');
+  roleSelect.innerHTML='';
+  if(isMainDev()){
+    roleSelect.innerHTML=`
+      <option value="dev">مدير المديرين</option>
+      <option value="manager_standat">مدير الاستاندات</option>
+      <option value="manager_attara">مدير العطارة</option>
+      <option value="manager_tahina">مدير الطحينة والبن</option>
+      <option value="worker">عامل</option>`;
+  } else if(currentUser.role==='dev'){
+    roleSelect.innerHTML=`
+      <option value="manager_standat">مدير الاستاندات</option>
+      <option value="manager_attara">مدير العطارة</option>
+      <option value="manager_tahina">مدير الطحينة والبن</option>`;
+  } else if(currentUser.role==='manager_standat'||currentUser.role==='manager_attara'||currentUser.role==='manager_tahina'){
+    roleSelect.innerHTML=`<option value="worker">عامل</option>`;
+  }
+  
+  document.getElementById('main-dev-section').classList.toggle('hidden', !isMainDev());
+}
+
+function addUser(){
+  if(!isDev() && !isManager()) return;
+  const username=document.getElementById('nu-username').value.trim().toLowerCase();
+  const name=document.getElementById('nu-name').value.trim();
+  const pass=document.getElementById('nu-pass').value;
+  const role=document.getElementById('nu-role').value;
+  if(!username||!name||!pass){ toast('اكمل كل الحقول'); return; }
+  if(users.some(u=>u.username===username)){ toast('اسم المستخدم مستخدم'); return; }
+  const newUser={id:Date.now().toString(),username,password:pass,name,role,managerId:currentUser.id};
+  users.push(newUser);
+  saveUsers();
+  document.getElementById('nu-username').value='';
+  document.getElementById('nu-name').value='';
+  document.getElementById('nu-pass').value='';
+  renderUsers(); toast('تمت الإضافة ✅');
+}
+
+function delUser(id){
+  const target=users.find(u=>u.id===id);
+  if(!target) return;
+  if(!canDeleteUser(target)){ toast('⛔ لا تملك صلاحية'); return; }
+  showConfirm('حذف المستخدم؟', function(){
+    users=users.filter(u=>u.id!==id);
+    saveUsers(); renderUsers(); toast('تم الحذف');
+  });
+}
+
+function changePass(id){
+  const u=users.find(x=>x.id===id); if(!u) return;
+  if(!canChangePass(u)){ toast('⛔ لا تملك صلاحية'); return; }
+  const np=prompt('كلمة السر الجديدة لـ '+u.name+':','');
+  if(!np||np.length<4){ toast('لازم 4 حروف على الأقل'); return; }
+  u.password=np; saveUsers(); toast('تم التغيير');
+}
+
+function changeRole(id) {
+  const target = users.find(u => u.id === id);
+  if (!target) return;
+  if (!canChangeRole(target)) { toast('⛔ لا تملك الصلاحية'); return; }
+  roleTargetId = id;
+  document.getElementById('role-target-name').textContent = target.name + ' (الحالي: ' + getRoleLabel(target.role) + ')';
+  const sel = document.getElementById('role-select-input');
+  sel.innerHTML = '';
+  let allowed = [];
+  if (isMainDev()) allowed = ['dev', 'manager_standat', 'manager_attara', 'manager_tahina', 'worker'];
+  else if (currentUser.role === 'dev') allowed = ['manager_standat', 'manager_attara', 'manager_tahina', 'worker'];
+  else if (currentUser.role === 'manager_standat' || currentUser.role === 'manager_attara' || currentUser.role === 'manager_tahina') allowed = ['worker'];
+  allowed.forEach(r => {
+    sel.innerHTML += `<option value="${r}" ${target.role === r ? 'selected' : ''}>${getRoleLabel(r)}</option>`;
+  });
+  document.getElementById('role-modal').classList.remove('hidden');
+}
+function closeRoleModal() { document.getElementById('role-modal').classList.add('hidden'); roleTargetId = null; }
+function saveRoleChange() {
+  const target = users.find(u => u.id === roleTargetId);
+  if (!target) return;
+  const newRole = document.getElementById('role-select-input').value;
+  target.role = newRole;
+  if (newRole !== 'worker') { delete target.managerId; }
+  else { target.managerId = currentUser.id; }
+  saveUsers();
+  closeRoleModal();
+  renderUsers();
+  toast('تم تغيير الصلاحية ✅');
+}
+
+// ==================== Full export/import & reset ====================
+async function exportAllData(){
+  if(!isMainDev()){ toast('للمطور الرئيسي فقط'); return; }
+  await ensureXLSX();
+  if(typeof XLSX==='undefined'){ toast('❌ مكتبة إكسل غير متوفرة'); return; }
+  try{
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(items.map(it => ({'id': it.id||'','القسم': it.category||'','اسم الصنف': it.name||'','الباركود': it.barcode||'','ملاحظات': it.note||'','الشرح': it.desc||'','الصورة': it.image||''}))), 'الأصناف');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(users.map(u => ({'id': u.id||'','اسم الدخول': u.username||'','كلمة السر': u.password||'','الاسم': u.name||'','الدور': u.role||'','معرف المسؤول': u.managerId||''}))), 'المستخدمون');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(formulas.map(f => ({'id': f.id||'','اسم التوليفة': f.name||'','الشرح': f.desc||''}))), 'التوليفات');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(expiries.map(e => ({'id': e.id||'','الاسم': e.name||'','الشركة': e.company||'','الباركود': e.barcode||'','تاريخ الانتهاء': e.date||'','تاريخ البداية': e.startDate||'','المدة': e.duration||''}))), 'صلاحيات الاستاندات');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(farshExpiries.map(e => ({'id': e.id||'','الاسم': e.name||'','الشركة': e.company||'','الباركود': e.barcode||'','تاريخ الانتهاء': e.date||'','تاريخ البداية': e.startDate||'','المدة': e.duration||''}))), 'صلاحيات الفرش');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(tahinaExpiries.map(e => ({'id': e.id||'','الاسم': e.name||'','الشركة': e.company||'','الباركود': e.barcode||'','تاريخ الانتهاء': e.date||'','تاريخ البداية': e.startDate||'','المدة': e.duration||''}))), 'صلاحيات الطحينة والبن');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(requests.map(r => ({'id': r.id||'','معرف العامل': r.workerId||'','اسم العامل': r.workerName||'','معرف المسؤول': r.managerId||'','معرف الصنف': r.itemId||'','النوع': r.type||'','الحمولة': JSON.stringify(r.payload||{}),'الحالة': r.status||'','الوقت': r.timestamp||''}))), 'الطلبات');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet((companies.inv||[]).map(c=>({name:c.name}))), 'شركات الاستاندات');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet((companies.farsh||[]).map(c=>({name:c.name}))), 'شركات الفرش');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet((companies.tahina||[]).map(c=>({name:c.name}))), 'شركات الطحينة والبن');
+    const buf = XLSX.write(wb,{bookType:'xlsx',type:'array'});
+    const blob = new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    downloadBlob(blob, 'attara_full_'+new Date().toISOString().slice(0,10)+'.xlsx');
+    toast('✅ تم تصدير كل البيانات');
+  }catch(err){ console.error(err); toast('❌ فشل التصدير'); }
+}
+
+async function importAllData(e){
+  if(!isMainDev()){ toast('للمطور الرئيسي فقط'); e.target.value=''; return; }
+  const file = e.target.files[0]; if(!file) return;
+  const ext = file.name.split('.').pop().toLowerCase();
+  
+  if(ext==='json'){
+    const reader = new FileReader();
+    reader.onload = function(ev){
+      try{
+        const data = JSON.parse(ev.target.result);
+        if (!data.version || !Array.isArray(data.items)) { toast('❌ ملف JSON غير صالح'); e.target.value=''; return; }
+        showConfirm(`سيتم استبدال كل البيانات. متأكد؟`, function(){
+          items=data.items||[]; users=data.users||[]; formulas=data.formulas||[]; requests=data.requests||[];
+          expiries=data.expiries||[]; farshExpiries=data.farshExpiries||[]; tahinaExpiries=data.tahinaExpiries||[];
+          companies=data.companies||{inv:[],farsh:[],tahina:[]};
+          saveItems(); saveUsers(); saveFormulas(); saveRequests(); saveExpiries(); saveFarsh(); saveTahina(); saveCompanies();
+          clearSession();
+          toast('✅ تم الاستيراد. سيتم تحديث الصفحة...');
+          setTimeout(()=>location.reload(), 1200);
+        });
+      }catch(err){ toast('❌ ملف JSON غير صالح'); }
+      e.target.value='';
+    };
+    reader.readAsText(file);
+    return;
+  }
+  
+  await ensureXLSX();
+  if(typeof XLSX==='undefined'){ toast('❌ مكتبة إكسل غير متوفرة'); e.target.value=''; return; }
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try{
+      const wb = XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
+      const getSheet = (name) => wb.SheetNames.includes(name) ? XLSX.utils.sheet_to_json(wb.Sheets[name],{raw:false,defval:''}) : [];
+      
+      const newItems = getSheet('الأصناف').map(r=>({id:String(r['id']||Date.now()+Math.random()),category:String(r['القسم']||'عطارة'),name:String(r['اسم الصنف']||''),barcode:String(r['الباركود']||'').replace(/\.0+$/,''),note:String(r['ملاحظات']||''),desc:String(r['الشرح']||''),image:String(r['الصورة']||'')||null})).filter(i=>i.name);
+      const newUsers = getSheet('المستخدمون').map(r=>({id:String(r['id']||Date.now()+Math.random()),username:String(r['اسم الدخول']||'').trim().toLowerCase(),password:String(r['كلمة السر']||''),name:String(r['الاسم']||''),role:String(r['الدور']||'worker'),managerId:String(r['معرف المسؤول']||'')||null})).filter(u=>u.username&&u.password);
+      const newFormulas = getSheet('التوليفات').map(r=>({id:String(r['id']||Date.now()+Math.random()),name:String(r['اسم التوليفة']||''),desc:String(r['الشرح']||'')})).filter(f=>f.name);
+      const newExpiries = getSheet('صلاحيات الاستاندات').map(r=>({id:String(r['id']||Date.now()+Math.random()),name:String(r['الاسم']||''),company:String(r['الشركة']||''),barcode:String(r['الباركود']||'')||undefined,date:String(r['تاريخ الانتهاء']||''),startDate:String(r['تاريخ البداية']||'')||undefined,duration:String(r['المدة']||'')||undefined})).filter(x=>x.name&&x.date);
+      const newFarsh = getSheet('صلاحيات الفرش').map(r=>({id:String(r['id']||Date.now()+Math.random()),name:String(r['الاسم']||''),company:String(r['الشركة']||''),barcode:String(r['الباركود']||'')||undefined,date:String(r['تاريخ الانتهاء']||''),startDate:String(r['تاريخ البداية']||'')||undefined,duration:String(r['المدة']||'')||undefined})).filter(x=>x.name&&x.date);
+      const newTahina = getSheet('صلاحيات الطحينة والبن').map(r=>({id:String(r['id']||Date.now()+Math.random()),name:String(r['الاسم']||''),company:String(r['الشركة']||''),barcode:String(r['الباركود']||'')||undefined,date:String(r['تاريخ الانتهاء']||''),startDate:String(r['تاريخ البداية']||'')||undefined,duration:String(r['المدة']||'')||undefined})).filter(x=>x.name&&x.date);
+      const newRequests = getSheet('الطلبات').map(r=>{let p={};try{p=JSON.parse(r['الحمولة']||'{}')}catch(e){}return {id:String(r['id']||''),workerId:String(r['معرف العامل']||''),workerName:String(r['اسم العامل']||''),managerId:String(r['معرف المسؤول']||''),itemId:String(r['معرف الصنف']||'')||null,type:String(r['النوع']||'item'),payload:p,status:String(r['الحالة']||'pending'),timestamp:parseInt(r['الوقت'])||Date.now()};}).filter(r=>r.id);
+      const newCompaniesInv = getSheet('شركات الاستاندات').map(r=>({id:Date.now()+Math.random(),name:String(r['name']||r['الاسم']||'')})).filter(c=>c.name);
+      const newCompaniesFarsh = getSheet('شركات الفرش').map(r=>({id:Date.now()+Math.random(),name:String(r['name']||r['الاسم']||'')})).filter(c=>c.name);
+      const newCompaniesTahina = getSheet('شركات الطحينة والبن').map(r=>({id:Date.now()+Math.random(),name:String(r['name']||r['الاسم']||'')})).filter(c=>c.name);
+      
+      showConfirm(`سيتم استبدال كل البيانات. متأكد؟`, function(){
+        items=newItems; users=newUsers; formulas=newFormulas; requests=newRequests;
+        expiries=newExpiries; farshExpiries=newFarsh; tahinaExpiries=newTahina;
+        companies={inv:newCompaniesInv,farsh:newCompaniesFarsh,tahina:newCompaniesTahina};
+        saveItems(); saveUsers(); saveFormulas(); saveRequests(); saveExpiries(); saveFarsh(); saveTahina(); saveCompanies();
+        clearSession();
+        toast('✅ تم الاستيراد. سيتم تحديث الصفحة...');
+        setTimeout(()=>location.reload(), 1500);
+      });
+    }catch(err){ console.error(err); toast('❌ ملف غير صالح'); }
+    e.target.value='';
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function resetAllData(){
+  if(!isMainDev()){ toast('للمطور الرئيسي فقط'); return; }
+  showConfirm('⚠️ تحذير: سيتم مسح كل البيانات. اكتب كلمة سرك للتأكيد.', function(pwd){
+    const me = users.find(u => u.id === currentUser.id);
+    if(!me || !me.password || pwd !== me.password){ toast('❌ كلمة السر غلط'); return; }
+    localStorage.clear();
+    location.reload();
+  }, {title:'⚠️ مسح شامل', requirePassword:true});
+}
+
+// ==================== Requests ====================
+function openRequests(){
+  const box=document.getElementById('requests-list');
+  const myReqs=getMyPendingRequests();
+  if(!myReqs.length){ box.innerHTML='<div class="empty">لا توجد طلبات معلقة.</div>'; }
+  else{
+    box.innerHTML=myReqs.map(r=>{
+      let title = '', details = '';
+      if (r.type === 'add_expiry') {
+        title = 'طلب إضافة صلاحية';
+        const typeName = r.payload.expiryType === 'inv' ? 'الاستاندات' : (r.payload.expiryType === 'farsh' ? 'الفرش' : 'الطحينة والبن');
+        details = `<b>النوع:</b> ${typeName}<br><b>الاسم:</b> ${esc(r.payload.name)}<br><b>الشركة:</b> ${esc(r.payload.company||'بدون شركة')}<br>${r.payload.barcode?`<b>الباركود:</b> ${esc(r.payload.barcode)}<br>`:''}<b>التاريخ:</b> ${r.payload.date}<br>`;
+      } else {
+        title = r.itemId ? 'طلب تعديل صنف' : 'طلب إضافة صنف جديد';
+        details = `<b>الاسم:</b> ${esc(r.payload.name)}<br>${r.payload.barcode?`<b>الباركود:</b> ${esc(r.payload.barcode)}<br>`:''}`;
+      }
+      return `<div class="card" style="cursor:default;display:block">
+        <div style="font-weight:bold;margin-bottom:4px">من العامل: ${esc(r.workerName)}</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px">${title}<br>${details}</div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-primary btn-small" style="flex:1" onclick="approveRequest('${r.id}')">✅ موافقة</button>
+          <button class="btn btn-danger btn-small" style="flex:1" onclick="rejectRequest('${r.id}')">❌ رفض</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('requests-modal').classList.remove('hidden');
+}
+function closeRequests(){ document.getElementById('requests-modal').classList.add('hidden'); }
+function approveRequest(reqId){
+  const req=requests.find(x=>x.id===reqId); if(!req) return;
+  if (req.type === 'add_expiry') {
+    if (!canManageExpiryType(req.payload.expiryType)) { toast('⚠️ لا تملك صلاحية'); return; }
+    const newEntry = { id: Date.now().toString(), name: req.payload.name, company: req.payload.company || '', date: req.payload.date };
+    if (req.payload.barcode) newEntry.barcode = req.payload.barcode;
+    if (req.payload.startDate) newEntry.startDate = req.payload.startDate;
+    if (req.payload.duration) newEntry.duration = req.payload.duration;
+    if(req.payload.company){
+      if(!companies[req.payload.expiryType]) companies[req.payload.expiryType]=[];
+      if(!companies[req.payload.expiryType].some(c=>c.name===req.payload.company)){
+        companies[req.payload.expiryType].push({id:Date.now()+Math.random(), name:req.payload.company});
+        saveCompanies();
+      }
+    }
+    if (req.payload.expiryType === 'inv') { expiries.push(newEntry); saveExpiries(); }
+    else if (req.payload.expiryType === 'farsh') { farshExpiries.push(newEntry); saveFarsh(); }
+    else if (req.payload.expiryType === 'tahina') { tahinaExpiries.push(newEntry); saveTahina(); }
+    if(currentView==='expiries') renderCompaniesList();
+    renderAlerts(); updateBadges();
+  } else {
+    executeSaveItem(req.itemId,req.payload);
+  }
+  req.status='approved';
+  saveRequests(); closeRequests(); updateBadges();
+  toast('تمت الموافقة ✅');
+}
+function rejectRequest(reqId){
+  const req=requests.find(x=>x.id===reqId); if(!req) return;
+  req.status='rejected';
+  saveRequests(); closeRequests(); updateBadges();
+  toast('تم رفض الطلب');
+}
+
+function openNotifications(){
+  const box=document.getElementById('notifications-list');
+  const all=[...getExpiringAlerts(expiries),...getExpiringAlerts(farshExpiries),...getExpiringAlerts(tahinaExpiries)].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  if(!all.length){ box.innerHTML='<div class="empty">لا توجد تنبيهات.</div>'; }
+  else{
+    box.innerHTML=all.map(a=>`
+      <div class="card" style="cursor:default;border-right:4px solid #c62828">
+        <div class="info">
+          <div class="name" style="font-size:14px">${esc(a.name)}</div>
+          ${a.barcode?`<div class="batch-code">${esc(a.barcode)}</div>`:''}
+          <div class="note" style="font-size:12px">الشركة: ${esc(a.company||'بدون شركة')}</div>
+          <div class="note" style="font-size:12px;color:#c62828;font-weight:bold">ينتهي: ${a.date}</div>
+        </div>
+      </div>`).join('');
+  }
+  document.getElementById('notifications-modal').classList.remove('hidden');
+}
+function closeNotifications(){ document.getElementById('notifications-modal').classList.add('hidden'); }
+
+// Regular items excel
+function exportExcel(){
+  if(!items.length){ toast('مفيش أصناف'); return; }
+  if(!xlsxReady){ toast('جاري التجهيز...'); ensureXLSX(); return; }
+  try{
+    const rows=items.map(it=>({'القسم':it.category,'اسم الصنف':it.name,'الباركود':it.barcode||'','ملاحظات':it.note||'','الشرح':it.desc||''}));
+    const ws=XLSX.utils.json_to_sheet(rows);
+    const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'الأصناف');
+    const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+    const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    downloadBlob(blob,'attara.xlsx');
+    toast('تم التصدير ✅');
+  }catch(err){ toast('خطأ'); }
+}
+function importFile(e){
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      if(!xlsxReady){ toast('المكتبة مش جاهزة'); return; }
+      const wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(ws,{raw:false,defval:''});
+      const parsed=rows.map(r=>{
+        const catRaw=String(r['القسم']||'').trim();
+        let category='عطارة';
+        if(catRaw.includes('ياميش')) category='ياميش';
+        else if(catRaw.includes('طحينة') || catRaw.includes('بن')) category='الطحينة والبن';
+        return {category,name:String(r['اسم الصنف']||'').trim(),barcode:String(r['الباركود']||'').replace(/\.0+$/,'').trim(),note:String(r['ملاحظات']||'').trim(),desc:String(r['الشرح']||'').trim()};
+      }).filter(it=>it.name);
+      processParsedRows(parsed);
+    }catch(err){ toast('ملف غير صالح'); }
+  };
+  reader.readAsArrayBuffer(file); e.target.value='';
+}
+function processParsedRows(parsed){
+  if(!parsed.length){ toast('مفيش أصناف'); return; }
+  showConfirm(`سيتم إضافة/تحديث ${parsed.length} صنف.`, function(){
+    let added=0,updated=0;
+    parsed.forEach(n=>{
+      let idx=n.barcode?items.findIndex(x=>x.barcode===n.barcode):items.findIndex(x=>x.name===n.name && x.category===n.category);
+      if(idx>=0){ items[idx]={...items[idx],...n,id:items[idx].id,image:n.image||items[idx].image}; updated++; }
+      else{ items.push({...n,id:Date.now().toString()+Math.random(),image:null}); added++; }
+    });
+    saveItems(); updateCategoryCounts();
+    toast(`تم إضافة ${added} وتحديث ${updated} ✅`);
+    goBackTo('categories');
+  });
+}
+
+document.getElementById('cat-search').addEventListener('input',renderCategoryItems);
+renderHeader(); renderTabs(); updateCategoryCounts();
+
+(function initNavigation(){
+  let initialView='categories',initialExtra=null;
+  const hash=location.hash;
+  if(hash && hash.startsWith('#v=')){
+    const parts=hash.substring(1).split('&');
+    parts.forEach(p=>{
+      const idx=p.indexOf('='); if(idx<0) return;
+      const key=p.substring(0,idx); const val=decodeURIComponent(p.substring(idx+1));
+      if(key==='v') initialView=val; if(key==='x') initialExtra=val;
+    });
+  }
+  if(ALL_VIEWS.indexOf(initialView)<0) initialView='categories';
+  currentView=initialView;
+  currentCategory=(initialView==='category')?initialExtra:null;
+  const newHash=buildHash(initialView,initialExtra);
+  try{ history.replaceState({view:initialView,extra:initialExtra},'',newHash); }catch(e){}
+  applyView(initialView,initialExtra);
+})();
+
+ensureXLSX();
+</script>
+</body>
+</html>
